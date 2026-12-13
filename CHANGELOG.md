@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.60] - 2026-12-12
+
+### Fixed
+- First boot (#20): the owner confirmed that Setup Assistant's Language pane works with `prev-lang:kbd` = `en-US:0`.
+  `opencore-macpro71` sets it in NVRAM Add and Delete since r9, and m27pc booted it validated in r10. The item is removed
+  from the README's Remaining Work.
+- `docs/release-waivers-macpro71.md`: removed the two `opencore-macpro71` rows, since the recipe is a validated product
+  recipe (r10) and needs no waiver.
+
 ## [0.6.59] - 2026-12-12
 
 ### Changed

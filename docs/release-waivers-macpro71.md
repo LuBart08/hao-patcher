@@ -32,7 +32,6 @@ other bugs are not recipes, so they cannot be waived. They are tracked in the RE
 | `golden-gate-native-metal-framebuffer` | 6 | validated false | Metal-framebuffer icon fix | Also has no row class in `release-classes.json` |
 | `golden-gate-native-identities` | 14 | validated false | List of re-signed native programs | |
 | `golden-gate-ntfs-noauto` | 1 | validated false | NTFS not mounted automatically (#20) | |
-| `opencore-macpro71` | 8 | validated false, status `experiment` | OpenCore for the PC as a MacPro7,1 | Boots the PC; `experiment` needs a waiver even after validation, unless the status changes |
 | `macos27tool-opencore` | 91 | validated false | OpenCore configuration for the Darwin 27 kernel | Boots the PC |
 | `golden-gate-user-seed` | 15 | validated false | Seeded caches for new accounts | Only shows on a fresh install's first login |
 | `golden-gate-user-template` | 11 | validated false | First-login Library in the User Template | Fresh install only; harvested rows missing from the store |
@@ -62,7 +61,6 @@ runtime `m27-runtime-26B131-20261212-d48bfdd`). An app sweep opened each of the 
 | `golden-gate-launchd-warm` | Nothing on this install shows its effect separately from a normal boot. |
 | `golden-gate-amd-media-gl` | Hardware video decode/encode was not exercised. |
 | `golden-gate-native-identities` | App Store sign-in and the identities it serves were not exercised. |
-| `opencore-macpro71` | Still `status: experiment`; needs the owner's decision. |
 | `macos27tool-opencore` | The PC boots through the stick's kept EFI; the recipe's own output was not compared. |
 | `golden-gate-fat-kext-mount` | msdosfs.kext and exfat.kext are present, but no FAT or exFAT volume was mounted. |
 | `golden-gate-user-seed`, `golden-gate-user-template`, `golden-gate-font-registry`, `golden-gate-icon-caches`, `golden-gate-wallpaper-export` | Not in this image: the optional `caches` group was skipped because its harvested artifacts are missing (0.6.53). |
