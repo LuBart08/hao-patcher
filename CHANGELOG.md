@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.59] - 2026-12-12
+
+### Changed
+- `opencore-macpro71` r10 is validated: m27pc booted its EFI from the SSD ESP (disk0s1) without the stick.
+  - Golden kit `golden-26B131-20261212-221037-cfbb94`.
+  - The PC reports MacPro7,1, with Lilu, VirtualSMC and the stick's Bluetooth and Wi-Fi kexts loaded.
+  - `prev-lang:kbd` is `en-US:0`.
+  - There is no new panic report, and Bluetooth is on with its firmware loaded.
+
 ## [0.6.58] - 2026-12-12
 
 ### Fixed

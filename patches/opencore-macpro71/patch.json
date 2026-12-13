@@ -6,7 +6,7 @@
   "macpro71_stick_efi"
  ],
  "status": "product",
- "validated": false,
+ "validated": true,
  "requires": {
   "os": [
    "26B131"
