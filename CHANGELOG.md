@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   that image; the release's waivers name what is unproven.
   - `release.json` `proven_models` now lists `MacPro7,1` as well as `MacBookPro9,2`.
   - `macOS27Tool detect` no longer reports the macpro71 pack as unproven on a MacPro7,1.
+- `packs/base.json` `proven_on` lists `MacPro7,1` too, on the same evidence: `base` is the pack the macpro71 target
+  detects, and a profile's `proven_models` needs every detected pack proven on its model.
 
 ## [0.6.69] - 2026-12-15
 
