@@ -7,7 +7,9 @@
  "opt_in": true,
  "oclp_patchsets": [],
  "phase": "installer",
- "proven_on": [],
+ "proven_on": [
+  "MacPro7,1"
+ ],
  "layer": "platform",
  "kind": "model",
  "platform": "macpro71-intel-pc"

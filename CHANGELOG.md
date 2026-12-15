@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.70] - 2026-12-15
+
+### Changed
+- `packs/macpro71.json` `proven_on` lists `MacPro7,1` (owner decision 2026-12-15). The evidence is m27pc (MSI B460M,
+  i5-10400, RX 580, AX210) running 27.2.1 26B131 as MacPro7,1 with the r11 golden-run ESP. It is not a fresh install of
+  that image; the release's waivers name what is unproven.
+  - `release.json` `proven_models` now lists `MacPro7,1` as well as `MacBookPro9,2`.
+  - `macOS27Tool detect` no longer reports the macpro71 pack as unproven on a MacPro7,1.
+
 ## [0.6.69] - 2026-12-15
 
 ### Added
