@@ -1,4 +1,4 @@
 # Derived for Golden Gate 26B131 with Tahoe 25G342; see the artifact build.json.
 # r44 (kernel-foundation r44): IntelCommpage without the ic_csr_internal probe and with the Sandbox adapter's shared-list
 # fix; built from r42's recorded inputs. config.plist byte-identical to r42; only IntelCommpage's executable differs.
-acc92dff3821f849e34d244a639a385ff77c20c29fd9b27dfb48b87f42f21d38 store/artifacts/kernel-repairs-26B131-r44
+c1189459198ceaa96e41272da6313d29a21f7cb62618bda210b9f091083e2129 store/artifacts/kernel-repairs-26B131-r44

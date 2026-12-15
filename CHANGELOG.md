@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.62] - 2026-12-12
+
+### Fixed
+- Two release-cut refusals for `macpro71-26B131`:
+  - `m27_runtime`: `pipeline/release-classes.json` now points at the public archive of the pinned d48bfdd payload,
+    `m27-runtime-26B131-d48bfddc5442-public.tar.gz` (sha256 69fa1eb5…). Previously it pointed at the 4b021c3 one,
+    which is no longer in the store. `tools/macos27tool-runtime/tools/m27-public-archive` rebuilt it, and two
+    builds gave the same bytes. The runtime sources are unchanged since d48bfdd.
+  - `kernel_repair_binding` (e646a4eb, the hash over `release-files` only: `metadata-review.json` and
+    `profile.json`) and `kernel_repair_efi` (c1189459) are now pinned to the r44 artifacts that every golden-run
+    since 2026-12-05 has built from, through `store/local-pins-20261205.json`, and that m27pc boots. The committed
+    pins (8f87fb25, acc92dff) matched no artifact in the store.
+
 ## [0.6.61] - 2026-12-12
 
 ### Fixed

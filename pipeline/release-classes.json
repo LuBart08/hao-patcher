@@ -206,9 +206,9 @@
     "strip": 1,
     "into": "parent"
    },
-   "source": "../m27-runtime-26B131-4b021c306c54-public.tar.gz",
-   "source_sha256": "1f2bf5b02d789e05fdbf7741ced5666e9afa42ea32c9184f39cc9c21d7ccb9b7",
-   "reason": "macos27tool-runtime's public archive of the 4b021c3 payload (its make-public-archive.py, deterministic): m27's own binaries (m27, libm27, libm27_identity, libm27_async_contract, M27Exec.kext unstamped), install helpers, interface units and thunk libraries, the async provider, trusted cdhashes and stub identities (hashes), the stub skeletons (Apple bytes zeroed), the generators and GENERATE.md. What is made from Apple binaries is not in it: see completed_on_mac",
+   "source": "../m27-runtime-26B131-d48bfddc5442-public.tar.gz",
+   "source_sha256": "69fa1eb5d1011f75fd8d89b7da9d1ef46154c98f496e37937fc9e1e54244b997",
+   "reason": "macos27tool-runtime's public archive of the d48bfdd payload (its make-public-archive.py, deterministic): m27's own binaries (m27, libm27, libm27_identity, libm27_async_contract, M27Exec.kext unstamped), install helpers, interface units and thunk libraries, the async provider, trusted cdhashes and stub identities (hashes), the stub skeletons (Apple bytes zeroed), the generators and GENERATE.md. What is made from Apple binaries is not in it: see completed_on_mac",
    "made_on_mac_files": [
     {
      "path": "payload/embed/stubs",
