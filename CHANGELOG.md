@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.66] - 2026-12-15
+
+### Changed
+- Re-pinned the 26B131 `m27_runtime` row to a payload rebuilt from 0.6.65 (`17b5a783`, embed mode, 963 embedded files,
+  `sbin/launchd` and `usr/libexec/xpcproxy` required), so the next golden image ships `opencore-macpro71` r11 with
+  the current runtime. `pipeline/latest` bumped golden-gate-userspace r103, macos27tool-opencore r93 and
+  macos27tool-runtime r101.
+
 ## [0.6.65] - 2026-12-15
 
 ### Changed

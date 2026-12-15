@@ -41,6 +41,7 @@ boot the image in [QEMU](../../tools/qemu-vm/README.md) before installing it on 
 macos27tool-runtime and do not replace image boot and application checks.
 
 ## Validation
+NEEDS VALIDATION: r101 moved an input row (Input row `m27_runtime` (26B131) now names the payload built with macos27tool-runtime 17b5a783 (m27-runtime-26B131-20261215-17b5a78). No recipe change.); earlier evidence:
 
 m27pc 2026-12-12, fresh install from image macpro71g-20261212 (r100, kit golden-26B131-20261212-110732-0ce5a9): runtime payload `m27-runtime-26B131-20261212-d48bfdd` (libm27 7201d328) runs the image's ARM programs; 40 minutes with the app sweep, no `refused`/`suspect block`/`differs` line and no parsec-fbf, searchpartyd, amsengagementd or findmylocateagent crash report.
 
@@ -50,6 +51,7 @@ Earlier: earlier payloads booted Golden Gate through translated launchd to the d
 Gate-first image booted with its network services up; the current profile needs a fresh image and application pass.
 
 ## Revisions
+- r101 2026-12-15 Input row `m27_runtime` (26B131) now names the payload built with macos27tool-runtime 17b5a783 (m27-runtime-26B131-20261215-17b5a78). No recipe change.
 - r100 2026-12-12 Input row `m27_runtime` (26B131) now names the payload built with macos27tool-runtime d48bfddc (m27-runtime-26B131-20261212-d48bfdd). No recipe change.
 - r99 2026-12-08 Input row `m27_runtime` (26B131) now names the payload built with macos27tool-runtime bd441624 (m27-runtime-26B131-20261208-bd44162). No recipe change.
 - r98 2026-12-07 Input row `m27_runtime` (26B131) now names the payload built with macos27tool-runtime 7efe6110 (m27-runtime-26B131-20261207-7efe611). No recipe change.

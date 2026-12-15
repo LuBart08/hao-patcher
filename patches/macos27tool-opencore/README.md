@@ -294,6 +294,7 @@ reference profile. The IOSurface probes and the IntelCommpage SSE and Sandbox ad
 Golden Gate boot to the desktop on the laptop was not yet proven.
 
 ## Revisions
+- r93 2026-12-15 Input row `m27_runtime` (26B131) now names the payload built with macos27tool-runtime 17b5a783 (m27-runtime-26B131-20261215-17b5a78). No recipe change.
 - r92 2026-12-12 Input row `m27_runtime` (26B131) now names the payload built with macos27tool-runtime d48bfddc (m27-runtime-26B131-20261212-d48bfdd). No recipe change.
 - r91 2026-12-08 Input row `m27_runtime` (26B131) now names the payload built with macos27tool-runtime bd441624 (m27-runtime-26B131-20261208-bd44162). No recipe change.
 - r90 2026-12-07 Input row `m27_runtime` (26B131) now names the payload built with macos27tool-runtime 7efe6110 (m27-runtime-26B131-20261207-7efe611). No recipe change.

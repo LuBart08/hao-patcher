@@ -362,6 +362,7 @@ creation logs in automatically (authd accepts loginwindow's `FUSAutologinDataKey
 unlisted ad hoc one.
 
 ## Validation
+NEEDS VALIDATION: r103 moved an input row (Input row `m27_runtime` (26B131) now names the payload built with macos27tool-runtime 17b5a783 (m27-runtime-26B131-20261215-17b5a78). No recipe change.); earlier evidence:
 
 m27pc 2026-12-12, fresh install from image macpro71g-20261212 (r102, kit golden-26B131-20261212-110732-0ce5a9): Golden Gate 27.2.1 26B131 userspace runs to a logged-in desktop; 60 of 65 apps in /System/Applications stay open, 4 are UI agents that exit by design, 1 skipped.
 
@@ -390,6 +391,7 @@ are filtered out ... Known network is found nearby but not joined"); after a reb
 auto-joined at boot (airportd runs = 1). Not yet: an image built with r51.
 
 ## Revisions
+- r103 2026-12-15 Input row `m27_runtime` (26B131) now names the payload built with macos27tool-runtime 17b5a783 (m27-runtime-26B131-20261215-17b5a78). No recipe change.
 - r102 2026-12-12 Input row `m27_runtime` (26B131) now names the payload built with macos27tool-runtime d48bfddc (m27-runtime-26B131-20261212-d48bfdd). No recipe change.
 - r101 2026-12-08 Input row `m27_runtime` (26B131) now names the payload built with macos27tool-runtime bd441624 (m27-runtime-26B131-20261208-bd44162). No recipe change.
 - r100 2026-12-07 Input row `m27_runtime` (26B131) now names the payload built with macos27tool-runtime 7efe6110 (m27-runtime-26B131-20261207-7efe611). No recipe change.
