@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.64] - 2026-12-15
+
+### Changed
+- `intelbt_release` and `bluetoolfixup_release` now pin the owner's fork releases instead of the upstream builds that
+  boot-looped r9 (IntelBTPatcher 2.4.0's `bluetoothd` IODMACommand panic). No recipe uses either row yet;
+  `opencore-macpro71` r11 will.
+  - `intelbt_release`: minhnhan-tran/IntelBluetoothFirmware v2.6.4 (75cfdc1e), with IntelBluetoothFirmware and
+    IntelBTPatcher both 2.6.4. The stick EFI has different builds: IntelBTPatcher 2.6.4 as a DEBUG build, and
+    IntelBluetoothFirmware 2.5.0, an earlier build with the same 76 firmware files. Neither is byte-identical, so
+    r11 needs a Bluetooth test boot.
+  - `bluetoolfixup_release`: minhnhan-tran/BlueToolFixup-FixA2DP-BLE 2.7.7 (dca340d, branch `macos-27.2.1`).
+    Its code (`__text`) is identical to the stick EFI's 2.7.7.
+- The upstream zips stay in the store (`intelbluetoothfirmware-2.4.0`, `brcmpatchram-2.7.2`).
+
 ## [0.6.63] - 2026-12-12
 
 ### Added

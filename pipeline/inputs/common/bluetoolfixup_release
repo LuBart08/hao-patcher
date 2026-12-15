@@ -1,2 +1,2 @@
-# Acidanthera BrcmPatchRAM 2.7.2 RELEASE: only its BlueToolFixup.kext, which macOS 12 and later need for a third-party Bluetooth firmware loader (the Intel AX210 of the macpro71 PC); https://github.com/acidanthera/BrcmPatchRAM/releases/download/2.7.2/BrcmPatchRAM-2.7.2-RELEASE.zip
-e1c1c55347526d031a8ae2fdd1f52efa3019161e497fb38e1cfa809752f8af21 store/inputs/brcmpatchram-2.7.2/BrcmPatchRAM-2.7.2-RELEASE.zip
+# minhnhan-tran/BlueToolFixup-FixA2DP-BLE 2.7.7 (dca340d, branch macos-27.2.1) RELEASE: only its BlueToolFixup.kext, which macOS 12 and later need for a third-party Bluetooth firmware loader (the Intel AX210 of the macpro71 PC); the owner's fork with the A2DP and BLE fixes, code identical to the stick EFI's 2.7.7; https://github.com/minhnhan-tran/BlueToolFixup-FixA2DP-BLE/releases/download/2.7.7/BrcmPatchRAM-2.7.7-RELEASE.zip
+483c24586ac5db377f5a80a98b6443333cbbe63531cb6534431536ecd69ccf9d store/inputs/brcmpatchram-fork-2.7.7/BrcmPatchRAM-2.7.7-RELEASE.zip

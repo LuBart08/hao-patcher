@@ -683,15 +683,15 @@
   },
   "intelbt_release": {
    "class": "download",
-   "name": "IntelBluetooth-v2.4.0.zip",
-   "url": "https://github.com/OpenIntelWireless/IntelBluetoothFirmware/releases/download/v2.4.0/IntelBluetooth-v2.4.0.zip",
-   "reason": "OpenIntelWireless IntelBluetoothFirmware 2.4.0: the Intel AX210 Bluetooth (USB 8087:0032) of the macpro71 PC (third-party; size checked), for opencore-macpro71"
+   "name": "IntelBluetoothFirmware-2.6.4-RELEASE.zip",
+   "url": "https://github.com/minhnhan-tran/IntelBluetoothFirmware/releases/download/v2.6.4/IntelBluetoothFirmware-2.6.4-RELEASE.zip",
+   "reason": "minhnhan-tran/IntelBluetoothFirmware v2.6.4 (75cfdc1e) RELEASE: IntelBluetoothFirmware and IntelBTPatcher 2.6.4 for the Intel AX210 Bluetooth (USB 8087:0032) of the macpro71 PC; the owner's fork, whose IntelBTPatcher 2.6.x stops the bluetoothd IODMACommand panic that upstream 2.4.0 caused on macOS 27 (r9 boot loop); the stick EFI carries IntelBTPatcher 2.6.4 as a DEBUG build and IntelBluetoothFirmware as 2.5.0 (an earlier build; same 76 firmware files) (third-party; size checked), for opencore-macpro71"
   },
   "bluetoolfixup_release": {
    "class": "download",
-   "name": "BrcmPatchRAM-2.7.2-RELEASE.zip",
-   "url": "https://github.com/acidanthera/BrcmPatchRAM/releases/download/2.7.2/BrcmPatchRAM-2.7.2-RELEASE.zip",
-   "reason": "Acidanthera BrcmPatchRAM 2.7.2 RELEASE: only its BlueToolFixup.kext, which macOS 12 and later need for a third-party Bluetooth firmware loader (the Intel AX210 of the macpro71 PC) (third-party; size checked), for opencore-macpro71"
+   "name": "BrcmPatchRAM-2.7.7-RELEASE.zip",
+   "url": "https://github.com/minhnhan-tran/BlueToolFixup-FixA2DP-BLE/releases/download/2.7.7/BrcmPatchRAM-2.7.7-RELEASE.zip",
+   "reason": "minhnhan-tran/BlueToolFixup-FixA2DP-BLE 2.7.7 (dca340d, branch macos-27.2.1) RELEASE: only its BlueToolFixup.kext, which macOS 12 and later need for a third-party Bluetooth firmware loader (the Intel AX210 of the macpro71 PC); the owner's fork with the A2DP and BLE fixes, code identical to the stick EFI's 2.7.7 (third-party; size checked), for opencore-macpro71"
   },
   "usbtoolbox_release": {
    "class": "download",
