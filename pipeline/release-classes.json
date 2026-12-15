@@ -472,6 +472,12 @@
    "url": "https://github.com/acidanthera/OpenCorePkg/releases/download/1.0.8/OpenCore-1.0.8-RELEASE.zip",
    "reason": "acidanthera OpenCore 1.0.8 RELEASE (third-party; size checked)"
   },
+  "nvmefix_release": {
+   "class": "download",
+   "name": "NVMeFix-1.1.3-RELEASE.zip",
+   "url": "https://github.com/acidanthera/NVMeFix/releases/download/1.1.3/NVMeFix-1.1.3-RELEASE.zip",
+   "reason": "acidanthera NVMeFix 1.1.3, the latest GitHub release: NVMe power management for the macpro71 PC's SSDs; the stick EFI carries 1.1.4 from a dortania nightly (4862220), which has no release page (third-party; size checked), for opencore-macpro71"
+  },
   "ocbinarydata_hfsplus": {
    "class": "download",
    "name": "HfsPlus.efi",
@@ -640,6 +646,12 @@
    "url": "https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl",
    "reason": "PyPI wheel urllib3 2.8.0 (third-party; size checked), unpacked into python_site"
   },
+  "restrictevents_release": {
+   "class": "download",
+   "name": "RestrictEvents-1.1.6-RELEASE.zip",
+   "url": "https://github.com/acidanthera/RestrictEvents/releases/download/1.1.6/RestrictEvents-1.1.6-RELEASE.zip",
+   "reason": "acidanthera RestrictEvents 1.1.6, the latest GitHub release: MacPro7,1 memory and PCI notices off on the macpro71 PC; the stick EFI carries 1.1.7 from a dortania nightly (9265e78), which has no release page (third-party; size checked), for opencore-macpro71"
+  },
   "ripatch": {
    "class": "ours",
    "publish": "file",
@@ -722,6 +734,12 @@
     "tahoe_os_cache_x86_64h"
    ],
    "reason": "Tahoe (25G342) Polaris Metal driver, AMDShared and its compiler plug-ins, cut from Tahoe's x86_64h OS cache by tools/cache-dylib (patches/golden-gate-amd-metal-polaris/make); Apple binaries: kept in the store, never published"
+  },
+  "airportitlwm_release": {
+   "class": "download",
+   "name": "AirportItlwm-Golden-Gate-v2.7.115-RELEASE-alpha-8ed6928.zip",
+   "url": "https://github.com/minhnhan-tran/AirportItlwm/releases/download/v2.7.115-alpha/AirportItlwm-Golden-Gate-v2.7.115-RELEASE-alpha-8ed6928.zip",
+   "reason": "minhnhan-tran/AirportItlwm 2.7.115-alpha (8ed6928, Golden-Gate RELEASE): the Intel AX210 Wi-Fi of the macpro71 PC, the owner's fork with the macOS 27 ASSOCIATE fixes; the stick EFI carries a local 2.7.115 build of the same version (binary differs: built on 25G342) (third-party; size checked), for opencore-macpro71"
   },
   "amd_media_gl": {
    "class": "made-on-mac",

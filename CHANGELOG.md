@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.63] - 2026-12-12
+
+### Added
+- Download rows for three of the six macpro71 EFI kexts. So far only the stick EFI capture carries them, and that
+  capture cannot ship (#13). No recipe uses these rows yet; `opencore-macpro71` r11 will assemble from them.
+  - `airportitlwm_release`: minhnhan-tran/AirportItlwm v2.7.115-alpha, Golden-Gate RELEASE (8ed6928). The stick has
+    a local build of the same version, and its binary differs.
+  - `nvmefix_release`: acidanthera NVMeFix 1.1.3 from its GitHub release page. The stick has 1.1.4, a dortania build
+    with no release page.
+  - `restrictevents_release`: acidanthera RestrictEvents 1.1.6 from its GitHub release page. The stick has 1.1.7,
+    likewise a dortania build with no release page.
+  - IntelBluetoothFirmware/IntelBTPatcher and BlueToolFixup-FixA2DP-BLE get rows once the owner's forks publish
+    releases.
+
 ## [0.6.62] - 2026-12-12
 
 ### Fixed
