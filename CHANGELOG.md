@@ -19,6 +19,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     Its code (`__text`) is identical to the stick EFI's 2.7.7.
 - The upstream zips stay in the store (`intelbluetoothfirmware-2.4.0`, `brcmpatchram-2.7.2`).
 
+### Fixed
+- `pipeline/targets/macpro71.json`: `kext_provenance` listed IntelBluetoothFirmware, IntelBTPatcher and
+  BlueToolFixup twice (the old upstream-release entries were left above r10's user-supplied ones). JSON kept only
+  the last of each, so the parsed file is unchanged; the dead entries are removed.
+
 ## [0.6.63] - 2026-12-12
 
 ### Added

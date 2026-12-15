@@ -118,30 +118,6 @@
     }
    },
    "IntelBluetoothFirmware.kext": {
-    "kind": "upstream-release",
-    "source": "IntelBluetoothFirmware 2.4.0 (OpenIntelWireless): pipeline/inputs/common/intelbt_release",
-    "files": {
-     "Contents/Info.plist": "11ab8f27d377b4d5d1546fa3dbb4b01b6847576fd0156f98a758b85242d5c928",
-     "Contents/MacOS/IntelBluetoothFirmware": "e2b5ae657b93c5d746acaa40652f6af96a305a892111f1dd0c8ea6a717a6c109"
-    }
-   },
-   "IntelBTPatcher.kext": {
-    "kind": "upstream-release",
-    "source": "IntelBluetoothFirmware 2.4.0 (OpenIntelWireless): pipeline/inputs/common/intelbt_release",
-    "files": {
-     "Contents/Info.plist": "c452e60a4655b8189719d7cd96b0e49499cb9144e568c4990041dfd23acbe4d5",
-     "Contents/MacOS/IntelBTPatcher": "a0f75047d3f33dcd6143bb3200a5a4ef99f163bb3435dd04757bd68547259322"
-    }
-   },
-   "BlueToolFixup.kext": {
-    "kind": "upstream-release",
-    "source": "BrcmPatchRAM 2.7.2 RELEASE (acidanthera): pipeline/inputs/common/bluetoolfixup_release",
-    "files": {
-     "Contents/Info.plist": "a0fcdb909add9c5201f1b188f0a8a70ded80a29f29b9b8a74960cc2aff8ed85a",
-     "Contents/MacOS/BlueToolFixup": "f3244382a43866138ff449b14f1e54fb069ad3e4b14cbc753858650efdbbce52"
-    }
-   },
-   "IntelBluetoothFirmware.kext": {
     "kind": "user-supplied",
     "source": "the macpro71 stick EFI (pipeline/inputs/common/macpro71_stick_efi): 2.5.0 built from github.com/minhnhan-tran/IntelBluetoothFirmware @ 75cfdc1e (no release; upstream is 2.4.0)",
     "files": {
