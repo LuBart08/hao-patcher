@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.68] - 2026-12-15
+
+### Changed
+- `pipeline/profiles/macpro71.json` is marked `"release": true`. `pipeline/release-waivers.json` holds the owner's
+  dated waivers (2026-12-15, "waive whatever is left") for its 12 unvalidated recipes, each with its own evidence or gap:
+  - golden-gate-userspace r103 and macos27tool-runtime r101: re-pin only, to a payload byte-identical to the
+    validated one apart from its date and commit.
+  - macos27tool-opencore r93: shown on m27pc, but not on the laptop or a generic image.
+  - fat-kext-mount r2: installed by hand, not yet from a fresh install.
+  - launchd-warm r6, amd-media-gl r3 and native-identities r14: their specific checks were not exercised.
+  - user-seed, user-template, font-registry, icon-caches and wallpaper-export: act only at a fresh install's
+    first login.
+- The macpro71 alpha release-cut no longer refuses on the profile.
+
 ## [0.6.67] - 2026-12-15
 
 ### Changed

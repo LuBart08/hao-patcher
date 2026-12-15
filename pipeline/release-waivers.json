@@ -1,3 +1,88 @@
 {
-  "waivers": []
+  "waivers": [
+    {
+      "profile": "macpro71",
+      "recipe": "golden-gate-userspace",
+      "revision": 103,
+      "reason": "owner 2026-12-15: waived for the 27.2.1-26B131.0 alpha (owner decision \"waive whatever is left\"); r103 only re-pins m27_runtime to the 17b5a78 payload, which is identical to validated r102's d48bfdd payload except the date and commit in build.json and payload-manifest.json (diff -rq: those two files); not booted from a fresh install",
+      "decided": "2026-12-15"
+    },
+    {
+      "profile": "macpro71",
+      "recipe": "macos27tool-runtime",
+      "revision": 101,
+      "reason": "owner 2026-12-15: waived for the 27.2.1-26B131.0 alpha (owner decision \"waive whatever is left\"); r101 only re-pins m27_runtime to the 17b5a78 payload, identical to validated r100's except the date and commit in build.json and payload-manifest.json; not booted from a fresh install",
+      "decided": "2026-12-15"
+    },
+    {
+      "profile": "macpro71",
+      "recipe": "macos27tool-opencore",
+      "revision": 93,
+      "reason": "owner 2026-12-15: waived for the 27.2.1-26B131.0 alpha (owner decision \"waive whatever is left\"); macpro71 evidence on m27pc with the r11 golden-run ESP: config-reasons 0 untraced, IntelCommpage 0.1.0 and M27Exec 0.2.0 loaded without ic_csr_internal or address-table errors, auxKCAtBoot=false honoured, amfi_force_policy 8, no m27_crash; not shown: the Sandbox/source-restoration log lines, the AMFI control test, the mbp92 and generic-image boots",
+      "decided": "2026-12-15"
+    },
+    {
+      "profile": "macpro71",
+      "recipe": "golden-gate-fat-kext-mount",
+      "revision": 2,
+      "reason": "owner 2026-12-15: waived for the 27.2.1-26B131.0 alpha (owner decision \"waive whatever is left\"); its two FeatureFlags overrides, installed by hand on m27pc, mount both ESPs and the stick's FAT volumes with msdosfs.kext after a reboot; not yet from a fresh install of an image built with it; exFAT untested",
+      "decided": "2026-12-15"
+    },
+    {
+      "profile": "macpro71",
+      "recipe": "golden-gate-launchd-warm",
+      "revision": 6,
+      "reason": "owner 2026-12-15: waived for the 27.2.1-26B131.0 alpha (owner decision \"waive whatever is left\"); runs on m27pc's installed image with no fault seen; no separate visible effect checked",
+      "decided": "2026-12-15"
+    },
+    {
+      "profile": "macpro71",
+      "recipe": "golden-gate-amd-media-gl",
+      "revision": 3,
+      "reason": "owner 2026-12-15: waived for the 27.2.1-26B131.0 alpha (owner decision \"waive whatever is left\"); installed on m27pc; RX 580 hardware video decode not exercised",
+      "decided": "2026-12-15"
+    },
+    {
+      "profile": "macpro71",
+      "recipe": "golden-gate-native-identities",
+      "revision": 14,
+      "reason": "owner 2026-12-15: waived for the 27.2.1-26B131.0 alpha (owner decision \"waive whatever is left\"); installed on m27pc; App Store sign-in not exercised",
+      "decided": "2026-12-15"
+    },
+    {
+      "profile": "macpro71",
+      "recipe": "golden-gate-user-seed",
+      "revision": 15,
+      "reason": "owner 2026-12-15: waived for the 27.2.1-26B131.0 alpha (owner decision \"waive whatever is left\"); acts only at a fresh install's first login; not exercised",
+      "decided": "2026-12-15"
+    },
+    {
+      "profile": "macpro71",
+      "recipe": "golden-gate-user-template",
+      "revision": 11,
+      "reason": "owner 2026-12-15: waived for the 27.2.1-26B131.0 alpha (owner decision \"waive whatever is left\"); acts only at a fresh install's first login; not exercised",
+      "decided": "2026-12-15"
+    },
+    {
+      "profile": "macpro71",
+      "recipe": "golden-gate-font-registry",
+      "revision": 11,
+      "reason": "owner 2026-12-15: waived for the 27.2.1-26B131.0 alpha (owner decision \"waive whatever is left\"); acts only at a fresh install's first login; not exercised",
+      "decided": "2026-12-15"
+    },
+    {
+      "profile": "macpro71",
+      "recipe": "golden-gate-icon-caches",
+      "revision": 10,
+      "reason": "owner 2026-12-15: waived for the 27.2.1-26B131.0 alpha (owner decision \"waive whatever is left\"); acts only at a fresh install's first login; not exercised",
+      "decided": "2026-12-15"
+    },
+    {
+      "profile": "macpro71",
+      "recipe": "golden-gate-wallpaper-export",
+      "revision": 1,
+      "reason": "owner 2026-12-15: waived for the 27.2.1-26B131.0 alpha (owner decision \"waive whatever is left\"); acts only at a fresh install's first login; not exercised",
+      "decided": "2026-12-15"
+    }
+  ]
 }
