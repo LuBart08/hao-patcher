@@ -93,8 +93,8 @@ class Generic(unittest.TestCase):
     def test_the_pcs_own_kexts_load_after_lilu(self):
         names = [k['BundlePath'] for k in self.run_it()['Kernel']['Add']]
         self.assertLess(names.index('Lilu.kext'), names.index('AppleALC.kext'))
-        for bundle in ('AppleALC.kext', 'RealtekRTL8111.kext', 'itlwm.kext', 'IntelBluetoothFirmware.kext',
-                       'IntelBTPatcher.kext', 'BlueToolFixup.kext'):
+        for bundle in ('RestrictEvents.kext', 'NVMeFix.kext', 'AppleALC.kext', 'RealtekRTL8111.kext', 'AirportItlwm.kext',
+                       'IntelBluetoothFirmware.kext', 'IntelBTPatcher.kext', 'BlueToolFixup.kext'):
             self.assertEqual(names.count(bundle), 1, bundle)
             self.assertTrue((self.tmp/'esp/EFI/OC/Kexts'/bundle/'Contents/Info.plist').is_file(), bundle)
         # the Release build, not the Debug one
@@ -141,6 +141,17 @@ class Generic(unittest.TestCase):
         subprocess.run([sys.executable, '-c', script, str(cfg)], check=True)
         after = plistlib.loads(cfg.read_bytes())['NVRAM']['Add'][G['APPLE_NVRAM']]['boot-args'].split()
         self.assertIn('-crypt_force_avx', after)
+        for a in G['FEATURE_ARGS']:          # the forks' feature switches, once, and kept by macos27tool-opencore
+            self.assertEqual(args.count(a), 1, a)
+            self.assertIn(a, after)
+
+    def test_feature_args_leave_out_the_sticks_debug_args(self):
+        args = self.run_it()['NVRAM']['Add'][G['APPLE_NVRAM']]['boot-args'].split()
+        for a in ('-v', 'debug=0x100', '-ibtcompatdbg', 'itlwm_cc=VN'):
+            self.assertNotIn(a, args)
+        self.assertFalse([a for a in args if a.startswith('m27_')])
+        self.assertEqual(G['FEATURE_ARGS'], ('-ibtcompatbeta', '-btlfxadvsets', '-itlawdl', '-itlawdlmmc', '-itlawdlnan',
+                                             '-itlawdldata', '-itlllw'))
 
     def test_quirks_smc_and_smbios(self):
         c = self.run_it()
@@ -148,8 +159,8 @@ class Generic(unittest.TestCase):
         self.assertTrue(c['Kernel']['Quirks']['DisableIoMapper'])
         self.assertNotIn('OnlyInReference', c['Booter']['Quirks'])         # only quirks this config knows
         self.assertEqual([k['BundlePath'] for k in c['Kernel']['Add']],
-                         ['Lilu.kext', 'CryptexFixup.kext', 'VirtualSMC.kext', 'RestrictEvents.kext',
-                          'AppleALC.kext', 'RealtekRTL8111.kext', 'itlwm.kext', 'IntelBluetoothFirmware.kext', 'IntelBTPatcher.kext',
+                         ['Lilu.kext', 'CryptexFixup.kext', 'VirtualSMC.kext', 'RestrictEvents.kext', 'NVMeFix.kext',
+                          'AppleALC.kext', 'RealtekRTL8111.kext', 'AirportItlwm.kext', 'IntelBluetoothFirmware.kext', 'IntelBTPatcher.kext',
                           'BlueToolFixup.kext', 'WhateverGreen.kext', 'USBToolBox.kext', 'UTBMap.kext', 'XHCI-unsupported.kext'])
         for dropped in ('AppleIntelCPUPowerManagement.kext', 'AppleIntelCPUPowerManagementClient.kext'):
             self.assertFalse((self.tmp/'esp/EFI/OC/Kexts'/dropped).exists(), dropped)
@@ -207,6 +218,17 @@ class Generic(unittest.TestCase):
         self.run_it()
         self.assertEqual((self.tmp/'esp/EFI/OC/Kexts/Lilu.kext/Contents/MacOS/Lilu').read_bytes(), b'oclp-lilu')
 
+    def test_inputs_are_the_hardware_rows_and_none_is_harvested(self):
+        # r11: a release ships every input, so the EFI comes from download rows again (r10's stick EFI was harvested)
+        patch = json.loads((PATCH/'patch.json').read_text())
+        rows = [row for row, _ in G['HARDWARE']]
+        self.assertEqual(patch['inputs'], ['qemu_reference_efi', 'oclp_source'] + rows)
+        self.assertNotIn('macpro71_stick_efi', patch['inputs'])
+        self.assertIn('"$P/inputs/qemu_reference_efi" "$P/inputs/oclp_source" "$P/inputs"', (PATCH/'apply.sh').read_text())
+        classes = json.loads((TOP/'pipeline/release-classes.json').read_text())['rows']
+        for row in rows:
+            self.assertEqual(classes[row]['class'], 'download', row)
+
     def test_apply_runs_before_m27_opencore(self):
         order = [l.split('#')[0].strip() for l in (TOP/'pipeline/order.txt').read_text().splitlines()]
         self.assertLess(order.index('opencore-macpro71'), order.index('macos27tool-opencore'))
@@ -249,64 +271,6 @@ class Generic(unittest.TestCase):
         import subprocess
         r = subprocess.run([str(ocv), str(self.tmp/'esp/EFI/OC/config.plist')], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-
-
-def stick_tar(path, generic=None, extra=()):
-    """A tiny stand-in for the pinned stick EFI row (tests must not need store/)."""
-    cfg = {'PlatformInfo': {'Generic': dict(generic or {'SystemProductName': 'MacPro7,1'})},
-           'NVRAM': {'Add': {}, 'Delete': {}}, 'Kernel': {'Add': [], 'Patch': []}}
-    files = {'EFI/OC/config.plist': plistlib.dumps(cfg), 'EFI/OC/OpenCore.efi': b'oc', 'EFI/BOOT/BOOTx64.efi': b'boot'}
-    files.update(dict(extra))
-    with tarfile.open(path, 'w') as t:
-        for name, data in files.items():
-            ti = tarfile.TarInfo(name); ti.size = len(data); t.addfile(ti, io.BytesIO(data))
-    return files
-
-
-class StickEfi(unittest.TestCase):
-    """r10: the stick's EFI that boots m27pc, installed verbatim with the image's own identity."""
-
-    def setUp(self):
-        self.tmp = Path(tempfile.mkdtemp()); self.addCleanup(shutil.rmtree, self.tmp)
-        self.esp = self.tmp/'esp'; (self.esp/'EFI/OC').mkdir(parents=True)
-        (self.esp/'EFI/OC/stale.efi').write_bytes(b'x')
-
-    def run_main(self, tar):
-        self.assertEqual(G['main'](['macpro71.py', str(self.esp), str(tar)]), 0)
-        return plistlib.loads((self.esp/'EFI/OC/config.plist').read_bytes())
-
-    def test_replaces_the_efi_tree_and_gives_a_fresh_identity(self):
-        stick_tar(self.tmp/'EFI.tar')
-        config = self.run_main(self.tmp/'EFI.tar')
-        self.assertFalse((self.esp/'EFI/OC/stale.efi').exists())
-        self.assertEqual((self.esp/'EFI/OC/OpenCore.efi').read_bytes(), b'oc')
-        g = config['PlatformInfo']['Generic']
-        self.assertEqual(g['SystemProductName'], 'MacPro7,1')
-        for k in G['STICK_IDENTITY']:
-            self.assertTrue(g.get(k), k)
-        self.assertEqual(config['NVRAM']['Add'][G['APPLE_NVRAM']]['prev-lang:kbd'], 'en-US:0')
-
-    def test_a_rerun_keeps_the_identity(self):
-        stick_tar(self.tmp/'EFI.tar')
-        first = self.run_main(self.tmp/'EFI.tar')['PlatformInfo']['Generic']
-        second = self.run_main(self.tmp/'EFI.tar')['PlatformInfo']['Generic']
-        self.assertEqual({k: first[k] for k in G['STICK_IDENTITY']}, {k: second[k] for k in G['STICK_IDENTITY']})
-
-    def test_refuses_members_outside_efi(self):
-        stick_tar(self.tmp/'EFI.tar', extra=[('../evil', b'x')])
-        with self.assertRaises(SystemExit):
-            G['main'](['macpro71.py', str(self.esp), str(self.tmp/'EFI.tar')])
-        self.assertTrue((self.esp/'EFI/OC/stale.efi').exists())
-
-    def test_apply_uses_only_the_stick_row(self):
-        patch = json.loads((PATCH/'patch.json').read_text())
-        self.assertEqual(patch['inputs'], ['macpro71_stick_efi'])
-        self.assertIn('"$P/inputs/macpro71_stick_efi"', (PATCH/'apply.sh').read_text())
-        lines = [l.split() for l in (TOP/'pipeline/inputs/common/macpro71_stick_efi').read_text().splitlines()
-                 if l and not l.startswith('#')]
-        self.assertEqual([l[1:] for l in lines], [['store/inputs/macpro71-stick-efi-20261212/EFI.tar']])
-        classes = json.loads((TOP/'pipeline/release-classes.json').read_text())['rows']
-        self.assertEqual(classes['macpro71_stick_efi']['class'], 'harvested')
 
 
 if __name__ == '__main__':

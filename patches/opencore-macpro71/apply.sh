@@ -6,6 +6,6 @@ set -eu
 # The kit's Python for the Mac the assembly runs on (golden-image.py sets OCLP_PYTHON); the builder VM's share copy
 # for the legacy runner.
 PY=${OCLP_PYTHON:-/private/var/ssdshare/py/bin/python3.12}
-# r10: the stick's EFI that boots m27pc, verbatim, with this image's own identity (src/macpro71.py install_stick_efi)
-"$PY" -I "$P/src/macpro71.py" "$ESP" "$P/inputs/macpro71_stick_efi"
+# r11: assembled from pinned public releases with the stick EFI's kext set (src/macpro71.py; README r11)
+"$PY" -I "$P/src/macpro71.py" "$ESP" "$P/inputs/qemu_reference_efi" "$P/inputs/oclp_source" "$P/inputs"
 plutil -lint "$ESP/EFI/OC/config.plist"

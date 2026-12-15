@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.65] - 2026-12-15
+
+### Changed
+- `opencore-macpro71` r11: the macpro71 EFI is assembled from pinned public releases again, with the stick EFI's
+  kexts. r10's `macpro71_stick_efi` is harvested, so release-cut refused it.
+  - Kexts: AirportItlwm 2.7.115-alpha replaces itlwm. NVMeFix 1.1.3 and RestrictEvents 1.1.6 (acidanthera) are new.
+    IntelBluetoothFirmware and IntelBTPatcher are now 2.6.4 and BlueToolFixup 2.7.7, from the owner's forks.
+  - They load after Lilu, VirtualSMC and CryptexFixup, as r9's kexts did.
+  - boot-args add the forks' feature switches (`-ibtcompatbeta -btlfxadvsets -itlawdl -itlawdlmmc -itlawdlnan
+    -itlawdldata -itlllw`).
+  - The stick's debug args, Wi-Fi country, Misc/Debug values and security values (DmgLoading Any, csr 0x827) are not
+    taken.
+  - `kext_provenance` pins the release builds' `Info.plist` and executables. The `itlwm.kext` entries are removed.
+  - Not validated until an r11 image boots m27pc.
+
 ## [0.6.64] - 2026-12-15
 
 ### Changed

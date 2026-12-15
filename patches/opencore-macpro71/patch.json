@@ -1,12 +1,22 @@
 {
- "revision": 10,
+ "revision": 11,
  "pack": "macpro71",
  "stage": "post",
  "inputs": [
-  "macpro71_stick_efi"
+  "qemu_reference_efi",
+  "oclp_source",
+  "restrictevents_release",
+  "nvmefix_release",
+  "appleac_release",
+  "rtl8111_release",
+  "airportitlwm_release",
+  "intelbt_release",
+  "bluetoolfixup_release",
+  "whatevergreen_release",
+  "usbtoolbox_release"
  ],
  "status": "product",
- "validated": true,
+ "validated": false,
  "requires": {
   "os": [
    "26B131"

@@ -1,12 +1,11 @@
 """The macpro71 model's part of an image's OpenCore: a non-Apple Intel PC started as a MacPro7,1.
 
-  macpro71.py ESP STICK_EFI_TAR          (r10, what apply.sh runs)
-  macpro71.py ESP REFERENCE OCLP_SOURCE INPUTS   (r9 and earlier: assembled from the QEMU reference)
+  macpro71.py ESP REFERENCE OCLP_SOURCE INPUTS
 
-r10 installs the pinned row macpro71_stick_efi, the stick's EFI that boots m27pc, verbatim (install_stick_efi), and gives
-it this image's own identity (platform). r9's assembly booted into a bluetoothd panic loop on m27pc (IntelBTPatcher 2.4.0,
-"IOGMD: not wired for the IODMACommand", 2026-12-12); the stick carries fork-built Bluetooth kexts that have no release.
-The r9 assembly below is kept for reference and its tests; main() no longer calls it.
+r11 assembles again (r10 installed the stick EFI verbatim, a harvested row a release cannot ship), with the stick EFI's
+kext set, each from a public release: the owner's forks of AirportItlwm, IntelBluetoothFirmware/IntelBTPatcher and
+BlueToolFixup (r9's upstream IntelBTPatcher 2.4.0 put bluetoothd into a panic loop on m27pc, "IOGMD: not wired for the
+IODMACommand", 2026-12-12), and acidanthera NVMeFix and RestrictEvents.
 
 ESP is the image's EFI partition (EFI/OC/config.plist as pipeline/stages/build-efi.py made it for the macpro71 target).
 REFERENCE is the row qemu_reference_efi: the OpenCore tree tested on OVMF (QEMU's UEFI), the base of
@@ -27,6 +26,8 @@ tools/kernel-foundation vm_esp.py. This sets, in place:
 - boot-args gets `-crypt_force_avx`: CryptexFixup does nothing on a CPU with AVX2 (Haswell and newer, AMD Ryzen) unless
   it is set (its README; 1.0.5's code at 0x187d-0x1973), and most machines this pack is for have AVX2. A CPU without
   AVX2 never reads it.
+- boot-args also gets FEATURE_ARGS, the forks' feature switches the stick EFI sets (Bluetooth on macOS 27, A2DP/BLE
+  advertising sets, AWDL for AirDrop and Continuity, low-latency Wi-Fi); the stick's debug and diagnostic args are not.
 
 macos27tool-opencore runs next: the Darwin 27 kernel repairs, IntelCommpage, M27Exec and boot-args, and the check that every
 element of the finished config has a recorded reason (src/config-reasons.json there).
@@ -119,10 +120,15 @@ def add_cryptexfixup(config, esp, oclp_tar):
 
 # The PC's own hardware (MSI B460M PRO in the first proof): rows pinned in pipeline/inputs/common, each a RELEASE zip.
 # (row, [(bundle, needs Lilu)]): loaded in this order after Lilu, VirtualSMC and CryptexFixup.
+# r11 (the stick EFI's set, every one from a public release): AirportItlwm instead of itlwm (native Wi-Fi, no HeliPort),
+# NVMeFix and RestrictEvents (whose revpatch nvram_settings sets), and the owner's IntelBluetoothFirmware/IntelBTPatcher
+# and BlueToolFixup forks (upstream IntelBTPatcher 2.4.0 panicked bluetoothd on macOS 27: the r9 boot loop).
 HARDWARE = (
+    ('restrictevents_release', [('RestrictEvents.kext', True)]),                     # MacPro7,1 notices (revpatch)
+    ('nvmefix_release', [('NVMeFix.kext', True)]),                                    # NVMe power management
     ('appleac_release', [('AppleALC.kext', True)]),                                   # Realtek ALC892 audio
     ('rtl8111_release', [('RealtekRTL8111.kext', False)]),                            # Realtek 8168 Ethernet
-    ('itlwm_release', [('itlwm.kext', False)]),                                       # Intel AX210 Wi-Fi (with HeliPort)
+    ('airportitlwm_release', [('AirportItlwm.kext', False)]),                         # Intel AX210 Wi-Fi (native)
     ('intelbt_release', [('IntelBluetoothFirmware.kext', False), ('IntelBTPatcher.kext', True)]),   # AX210 Bluetooth
     ('bluetoolfixup_release', [('BlueToolFixup.kext', True)]),                       # macOS 12+ third-party BT firmware
     ('whatevergreen_release', [('WhateverGreen.kext', True)]),                       # applies the UHD 630 platform-id below
@@ -240,6 +246,10 @@ def add_hardware(config, esp, inputs):
 APPLE_NVRAM = '7C436110-AB2A-4BBB-A880-FE41995C9F82'
 OC_NVRAM_GUID = '4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102'
 FORCE_AVX = '-crypt_force_avx'
+# The owner's forks' feature switches, as the stick EFI sets them (its debug and diagnostic args are left out):
+# -ibtcompatbeta IntelBTPatcher on macOS 27; -btlfxadvsets BlueToolFixup's A2DP/BLE advertising sets; -itlawdl* AWDL
+# (AirDrop, Continuity) in AirportItlwm; -itlllw its low-latency Wi-Fi. Each is ignored by a kext that is not loaded.
+FEATURE_ARGS = ('-ibtcompatbeta', '-btlfxadvsets', '-itlawdl', '-itlawdlmmc', '-itlawdlnan', '-itlawdldata', '-itlllw')
 # Omit memtab,pci: RestrictEvents rewrites MacPro7,1 -> HacPro7,1 in kernel cs_validate_page, which breaks m27's
 # userspace SHA-256 CodeDirectory check on arm64e System Information.app (System Report).
 REVPATCH = 'sbvmm,cpuname'
@@ -258,11 +268,12 @@ PREV_LANG = {'prev-lang:kbd': 'en-US:0'}
 
 
 def force_avx(config):
-    """Append -crypt_force_avx to boot-args (once): CryptexFixup is inert on AVX2 CPUs without it."""
+    """Append -crypt_force_avx (CryptexFixup is inert on AVX2 CPUs without it) and FEATURE_ARGS to boot-args, once."""
     nvram = config.setdefault('NVRAM', {}).setdefault('Add', {}).setdefault(APPLE_NVRAM, {})
     args = nvram.get('boot-args', '').split()
-    if FORCE_AVX not in args:
-        args.append(FORCE_AVX)
+    for a in (FORCE_AVX,) + FEATURE_ARGS:
+        if a not in args:
+            args.append(a)
     nvram['boot-args'] = ' '.join(args)
 
 
@@ -319,44 +330,9 @@ def platform(config):
     return fresh
 
 
-STICK_IDENTITY = ('SystemSerialNumber', 'MLB', 'SystemUUID', 'ROM')
-
-
-def install_stick_efi(esp, tar_path):
-    """Replace ESP/EFI with the pinned stick tree; return the build-efi config it replaced (for its identity)."""
-    old_path = esp/'EFI/OC/config.plist'
-    old = plistlib.loads(old_path.read_bytes()) if old_path.is_file() else {}
-    with tarfile.open(tar_path) as t:
-        members = t.getmembers()
-        bad = [m.name for m in members if not (m.isfile() or m.isdir()) or not m.name.startswith('EFI/')
-               or '..' in Path(m.name).parts]
-        if bad:
-            raise SystemExit('opencore-macpro71: %s: unexpected members %s' % (tar_path, bad[:5]))
-        if 'EFI/OC/config.plist' not in {m.name for m in members}:
-            raise SystemExit('opencore-macpro71: %s has no EFI/OC/config.plist' % tar_path)
-        if (esp/'EFI').exists():
-            shutil.rmtree(esp/'EFI')
-        t.extractall(esp, filter='data')
-    return old
-
-
 def main(argv):
-    if len(argv) == 3:
-        esp = Path(argv[1])
-        old = install_stick_efi(esp, Path(argv[2]))
-        path = esp/'EFI/OC/config.plist'
-        config = plistlib.loads(path.read_bytes())
-        generic = config.setdefault('PlatformInfo', {}).setdefault('Generic', {})
-        kept = old.get('PlatformInfo', {}).get('Generic', {})
-        if kept.get('SystemProductName') == PRODUCT and all(kept.get(k) for k in STICK_IDENTITY):
-            generic.update({k: kept[k] for k in STICK_IDENTITY})      # a rerun on this image keeps its identity
-        fresh = platform(config)
-        nvram_settings(config)                                        # idempotent: the stick already has them
-        path.write_bytes(plistlib.dumps(config))
-        n = sum(1 for p in esp.rglob('*') if p.is_file())
-        print('opencore-macpro71: stick EFI (%s, %d files), SMBIOS %s (%s)' % (
-            Path(argv[2]).name, n, PRODUCT, 'new identity' if fresh else 'identity kept'))
-        return 0
+    if len(argv) != 5:
+        raise SystemExit('usage: macpro71.py ESP QEMU_REFERENCE_ROOT OCLP_SOURCE_TAR INPUTS')
     esp, reference_root, oclp_tar, inputs = Path(argv[1]), Path(argv[2]), Path(argv[3]), Path(argv[4])
     path = esp/'EFI/OC/config.plist'
     config = plistlib.loads(path.read_bytes())
@@ -373,7 +349,7 @@ def main(argv):
     fresh = platform(config)
     path.write_bytes(plistlib.dumps(config))
     print('opencore-macpro71: SMBIOS %s (%s), VirtualSMC and CryptexFixup after Lilu, %s, kexts %s, quirks set: %s' % (
-        PRODUCT, 'new identity' if fresh else 'identity kept', FORCE_AVX, ', '.join(hardware),
+        PRODUCT, 'new identity' if fresh else 'identity kept', ' '.join((FORCE_AVX,) + FEATURE_ARGS), ', '.join(hardware),
         '; '.join('%s %s' % (s, ', '.join(n)) for s, n in changed.items()) or 'none needed'))
     return 0
 

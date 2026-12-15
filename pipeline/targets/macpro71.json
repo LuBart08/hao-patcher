@@ -109,60 +109,52 @@
      "Contents/_CodeSignature/CodeResources": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b"
     }
    },
-   "itlwm.kext": {
-    "kind": "upstream-release",
-    "source": "itlwm 2.3.0 stable (OpenIntelWireless): pipeline/inputs/common/itlwm_release",
-    "files": {
-     "Contents/Info.plist": "f874b4091abdb54bb45e37d4822808e72dbc2438f7132effb210c2e85862339c",
-     "Contents/MacOS/itlwm": "63952b0b7373e6a7e75a9a4f8ab0789a52a48ceb99bb0c8d0f387004d487690b"
-    }
-   },
    "IntelBluetoothFirmware.kext": {
-    "kind": "user-supplied",
-    "source": "the macpro71 stick EFI (pipeline/inputs/common/macpro71_stick_efi): 2.5.0 built from github.com/minhnhan-tran/IntelBluetoothFirmware @ 75cfdc1e (no release; upstream is 2.4.0)",
+    "kind": "upstream-release",
+    "source": "IntelBluetoothFirmware 2.6.4 RELEASE (minhnhan-tran/IntelBluetoothFirmware v2.6.4 @ 75cfdc1e, the owner's fork; upstream is 2.4.0): pipeline/inputs/common/intelbt_release",
     "files": {
-     "Contents/Info.plist": "487e56df98a41fb8deb27b792fff72352cd18d19c5e42228813ad98a2fd5f9ce",
-     "Contents/MacOS/IntelBluetoothFirmware": "9d02f04b20beabb42cf5494f62b9b13fb937b9915d91a66003bd5ab17c69c5c3"
+     "Contents/Info.plist": "b37999c2988d2801fe0b1859a1a6b0a364ee85d6b8ff9126913ab629e5aa5767",
+     "Contents/MacOS/IntelBluetoothFirmware": "ce4826e9e0b578c0d8ddd93ab6ff756bbeed87abe9f2352484a4b420a9614244"
     }
    },
    "IntelBTPatcher.kext": {
-    "kind": "user-supplied",
-    "source": "the macpro71 stick EFI (pipeline/inputs/common/macpro71_stick_efi): 2.6.4 built from github.com/minhnhan-tran/IntelBluetoothFirmware @ 75cfdc1e (no release); 2.4.0 panics bluetoothd on m27pc (\"IOGMD: not wired for the IODMACommand\")",
+    "kind": "upstream-release",
+    "source": "IntelBTPatcher 2.6.4 RELEASE (minhnhan-tran/IntelBluetoothFirmware v2.6.4 @ 75cfdc1e); upstream 2.4.0 panics bluetoothd on m27pc (\"IOGMD: not wired for the IODMACommand\"): pipeline/inputs/common/intelbt_release",
     "files": {
      "Contents/Info.plist": "656f599e00e4f54a607500fc827bf2c9bef1db611389ece15453fe77f71929d2",
-     "Contents/MacOS/IntelBTPatcher": "867a76e415acb0897ae19f74bf41edb5574c55c8bb40592cab1c9333da458b80"
+     "Contents/MacOS/IntelBTPatcher": "bcc17ea6243c76bac1855aac95f2537bc7ca6d0e4322a31f731f1f64b19fc645"
     }
    },
    "BlueToolFixup.kext": {
-    "kind": "user-supplied",
-    "source": "the macpro71 stick EFI (pipeline/inputs/common/macpro71_stick_efi): 2.7.7 built from github.com/minhnhan-tran/BlueToolFixup-FixA2DP-BLE @ 79a7d6f4 (no release; upstream BrcmPatchRAM is 2.7.2)",
+    "kind": "upstream-release",
+    "source": "BlueToolFixup 2.7.7 RELEASE (minhnhan-tran/BlueToolFixup-FixA2DP-BLE 2.7.7 @ dca340d, the owner's fork with the A2DP/BLE fixes; upstream BrcmPatchRAM is 2.7.2): pipeline/inputs/common/bluetoolfixup_release",
     "files": {
      "Contents/Info.plist": "4db6e665d3069b7f1dbb982597b19a5a21cd6cc24cbbe0a0855c833a0c554294",
-     "Contents/MacOS/BlueToolFixup": "cab0efdc9e1f48e2ad0732654ce30dece17a5db4b9f0491fa96bcaa64a5a39f7"
+     "Contents/MacOS/BlueToolFixup": "e219f7c1a3d1c54f2e7e1b98cc996615102b1a0c7c49714b6d8368d42b32424b"
     }
    },
    "AirportItlwm.kext": {
-    "kind": "user-supplied",
-    "source": "the macpro71 stick EFI (pipeline/inputs/common/macpro71_stick_efi): Intel AX210 Wi-Fi as native AirPort (OpenIntelWireless), as on the stick",
+    "kind": "upstream-release",
+    "source": "AirportItlwm 2.7.115-alpha Golden-Gate RELEASE (minhnhan-tran/AirportItlwm @ 8ed6928, the owner's fork with the macOS 27 ASSOCIATE fixes): pipeline/inputs/common/airportitlwm_release",
     "files": {
-     "Contents/Info.plist": "2daa32af074319c2e803c1b000859499bd25305dc8c17496c722037629e23e63",
-     "Contents/MacOS/AirportItlwm": "2ecd7567e5f53775a3f72fd3cc3775eafc4c41be32c05299edf6889f0e738312"
+     "Contents/Info.plist": "b42fd6a940e5abf12e006d9b5be988e5bc27913107b3fedf13c683dd131acbf8",
+     "Contents/MacOS/AirportItlwm": "391564b581ffc202ff6311234569dd3843c1591040d9b6c288d1d6f22864e646"
     }
    },
    "NVMeFix.kext": {
-    "kind": "user-supplied",
-    "source": "the macpro71 stick EFI (pipeline/inputs/common/macpro71_stick_efi): NVMe power management (acidanthera), as on the stick",
+    "kind": "upstream-release",
+    "source": "NVMeFix 1.1.3 RELEASE (acidanthera): pipeline/inputs/common/nvmefix_release",
     "files": {
-     "Contents/Info.plist": "497be1345c277df6cd131715e39c12c834ad22237b94a82d50b2039e10549d67",
-     "Contents/MacOS/NVMeFix": "d32c743220011f162ac104cdf73b1bce71cca77459a54553e461b89b9837a4d6"
+     "Contents/Info.plist": "37c3f3927190728514ea7a352ae3909c23c9c76bb6305cea4d7445fabdb31a30",
+     "Contents/MacOS/NVMeFix": "3e2632eaf09c6cb87e88c5681371e194c53b6653ddbf8693f0bbb1ae42470ef8"
     }
    },
    "RestrictEvents.kext": {
-    "kind": "user-supplied",
-    "source": "the macpro71 stick EFI (pipeline/inputs/common/macpro71_stick_efi): acidanthera RestrictEvents build of the stick",
+    "kind": "upstream-release",
+    "source": "RestrictEvents 1.1.6 RELEASE (acidanthera): pipeline/inputs/common/restrictevents_release",
     "files": {
-     "Contents/Info.plist": "b54d03226e167056264f627e5fc58452ebfa1549f21356eec48e1516ed808484",
-     "Contents/MacOS/RestrictEvents": "8a244c696234c4ae1dec7c318664c57b685f9d2501e8bb6649ec805b21e9fa3a"
+     "Contents/Info.plist": "1170129a0011df37bf8575084c731a5d490384407c07b7a778d8ec7db0f6ce19",
+     "Contents/MacOS/RestrictEvents": "16979236f272c0500913882e5347e38d5bad1841ea619fe5a0311e9f768aea4e"
     }
    },
    "UTBMap.kext": {
@@ -182,12 +174,12 @@
   },
   "opencore_reasons": {
    "kernel-patch:netrec: even boot progress bar (vc_progressmeter_task incr[])": "macpro71 stick EFI: even Apple-logo boot progress bar on m27pc (kept as on the validated stick)",
-   "kext:AirportItlwm.kext": "Intel AX210 Wi-Fi of the macpro71 PC as native AirPort (stick EFI)",
-   "kext:NVMeFix.kext": "NVMe power management on the macpro71 PC (stick EFI)",
+   "kext:AirportItlwm.kext": "Intel AX210 Wi-Fi of the macpro71 PC as native AirPort (the owner's fork, as on the stick EFI)",
+   "kext:NVMeFix.kext": "NVMe power management on the macpro71 PC (as on the stick EFI)",
+   "kext:RestrictEvents.kext": "MacPro7,1 memory and PCI notices of the macpro71 PC (revpatch from nvram_settings; acidanthera release, as on the stick EFI)",
    "security:DmgLoading=Any": "macpro71 stick EFI: boots its recovery and netrec images, which are not Apple-signed DMGs",
    "kext:AppleALC.kext": "audio: Realtek ALC892 on the MSI B460M PRO; needs a layout-id (alcid) for this board, not yet chosen",
    "kext:RealtekRTL8111.kext": "Realtek 8168 Ethernet of the macpro71 PC",
-   "kext:itlwm.kext": "Intel AX210 Wi-Fi of the macpro71 PC (joined with HeliPort)",
    "kext:IntelBluetoothFirmware.kext": "Intel AX210 Bluetooth firmware loader (USB 8087:0032)",
    "kext:IntelBTPatcher.kext": "Lilu plug-in for IntelBluetoothFirmware on macOS 12+",
    "kext:BlueToolFixup.kext": "macOS 12+ accepts a third-party Bluetooth firmware loader only with it",
