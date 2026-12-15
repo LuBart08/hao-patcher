@@ -4,13 +4,11 @@ macOS27-HacktinMac builds disk images of **macOS 27.2.1 (Golden Gate, `26B131`)*
 
 Current active development targets **Mac Pro 7,1 (`macpro71`)** — an Intel PC booted with the `MacPro7,1` SMBIOS (`pipeline/profiles/macpro71.json`, `pipeline/sets/macpro71.txt`, `pipeline/assemblies/macpro71-26B131.json`).
 
-## Screenshots (PC, 2026-12-08 to 12-10, `26B131`)
+## Screenshots (PC, 2026-12-08 to 12-15, `26B131`)
 
 Serial numbers, MAC addresses and device names are blacked out in the System Report screenshots; macOS itself hides the Wi-Fi network names.
 
-**Desktop** (2026-12-15, OpenCore r11 on the PC's SSD, 2560 × 1440 on the RX 580). Shown: Liquid Glass menu bar and
-Dock, desktop widgets, System Settings and Safari. The account name and picture, the photo widget and the weather
-location are blacked out.
+**Desktop** (2026-12-15, OpenCore r11 on the PC's SSD, 2560 × 1440 on the RX 580). Shown: Liquid Glass menu bar and Dock, desktop widgets, System Settings and Safari. The account name and picture, the photo widget and the weather location are blacked out.
 
 <img src="docs/images/m27pc/desktop.jpg" alt="macOS 27.2.1 desktop on the PC: Golden Gate wallpaper, Liquid Glass menu bar and Dock, calendar and weather widgets, System Settings at General and Safari on google.com" width="800">
 

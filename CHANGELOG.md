@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - It shows the Liquid Glass menu bar and Dock, the widgets, System Settings and Safari, at 2560 x 1440 on the
     RX 580, scaled to 1600 px.
   - The account name and picture, the photo widget and the weather location are blacked out.
+  - The Screenshots heading's date range now runs to 12-15.
 
 ## [0.6.70] - 2026-12-15
 
