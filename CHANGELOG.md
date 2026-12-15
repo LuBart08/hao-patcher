@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `sbin/launchd` and `usr/libexec/xpcproxy` required), so the next golden image ships `opencore-macpro71` r11 with
   the current runtime. `pipeline/latest` bumped golden-gate-userspace r103, macos27tool-opencore r93 and
   macos27tool-runtime r101.
+- `pipeline/release-classes.json` names the public runtime archive of that payload
+  (`m27-runtime-26B131-17b5a78353d0-public.tar.gz`, made by `m27-public-archive`, sha `3e5d0d23…`).
 
 ## [0.6.65] - 2026-12-15
 
