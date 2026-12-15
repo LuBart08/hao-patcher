@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `opencore-macpro71` r11 is validated. The r11 golden-run ESP booted m27pc:
   - Native Wi-Fi works.
   - Bluetooth is on and `bluetoothd` stays up, with no panic loop.
-  - NVMe runs at x4 with APST.
+  - NVMe runs at x4 8 GT/s with TRIM.
   - No MacPro7,1 memory notice appeared.
   - Pairing a new device, A2DP and Continuity were not checked.
 
