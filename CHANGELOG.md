@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.61] - 2026-12-12
+
+### Fixed
+- `golden-gate-fat-kext-mount` r2: FAT volumes mount through DiskArbitration again (`diskutil mount`, Finder).
+  - On the 26B131 image, `DAMountMethod = kext` came too late: the probe had already chosen FSKit's `msdos` module,
+    and `mount -t msdos_fskit` failed with "No extension with fsShortName found".
+  - r2 also turns off FeatureFlags `FSKit/msdosUseFSKitModule` and `DiskArbitration/FSKitModulesProbe`.
+  - On m27pc, after a reboot, both FAT32 ESPs mounted as `msdos` with `msdosfs.kext`.
+  - exFAT is not yet tested: m27pc has no exFAT volume.
+
 ## [0.6.60] - 2026-12-12
 
 ### Fixed

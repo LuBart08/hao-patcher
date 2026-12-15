@@ -1,5 +1,5 @@
 {
- "revision": 1,
+ "revision": 2,
  "pack": "macpro71",
  "stage": "post",
  "inputs": [],
@@ -14,6 +14,24 @@
    },
    "content": "seed",
    "reason": "diskarbitrationd reads its other preferences (auto-mount, ownership) from the same file, and an administrator may add them after install"
+  },
+  {
+   "path": "Library/Preferences/FeatureFlags/Domain/FSKit.plist",
+   "origin": {
+    "kind": "m27",
+    "note": "Data volume; apply.sh sets msdosUseFSKitModule = {Enabled = false}, keeping every other key; root:wheel 0644"
+   },
+   "content": "seed",
+   "reason": "the system feature-flag override for the FSKit domain; an administrator may override other FSKit flags in the same file"
+  },
+  {
+   "path": "Library/Preferences/FeatureFlags/Domain/DiskArbitration.plist",
+   "origin": {
+    "kind": "m27",
+    "note": "Data volume; apply.sh sets FSKitModulesProbe = {Enabled = false}, keeping every other key; root:wheel 0644"
+   },
+   "content": "seed",
+   "reason": "the system feature-flag override for the DiskArbitration domain; an administrator may override other DiskArbitration flags in the same file"
   }
  ],
  "requires": {

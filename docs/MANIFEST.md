@@ -28,7 +28,7 @@ Undeclared: opencore-generic, opencore-macpro71, opencore-mbp92.
 | golden-gate-corespotlight-compat | r9 | product | oclp-hook | yes | alpha-v0.1.0-fold, alpha-v0.1.0, dev-alpha-v0.1.0, dev-beta-candidate-fold, dev-bs-test-fold-catalog, dev-bs-test-fold, dev-bs-test, dev-lite-alpha-v0.1.0, dev-metal27, generic, golden-gate-26B131, golden-gate, macpro71 | corespotlight_compat_shim 7f7f5fcc corespotlight_compat.dylib (m27-patcher 177dc8a1) |
 | golden-gate-deep-sleep-off | r2 | product | post | yes | alpha-v0.1.0-fold, alpha-v0.1.0, dev-alpha-v0.1.0, dev-beta-candidate-fold, dev-bs-test-fold-catalog, dev-bs-test-fold, dev-bs-test, dev-lite-alpha-v0.1.0, dev-metal27, generic, golden-gate-26B131, macpro71 | - |
 | golden-gate-dyld-internal | r4 | product | oclp-hook | yes | alpha-v0.1.0-fold, alpha-v0.1.0, dev-alpha-v0.1.0, dev-beta-candidate-fold, dev-bs-test-fold-catalog, dev-bs-test-fold, dev-bs-test, dev-lite-alpha-v0.1.0, dev-metal27, generic, golden-gate-26B131, macpro71 | - |
-| golden-gate-fat-kext-mount | r1 | product | post | yes | macpro71 | - |
+| golden-gate-fat-kext-mount | r2 | product | post | yes | macpro71 | - |
 | golden-gate-font-registry | r11 | product | post | yes | alpha-v0.1.0-fold, alpha-v0.1.0, dev-alpha-v0.1.0, dev-beta-candidate-fold, dev-bs-test-fold-catalog, dev-bs-test-fold, dev-bs-test, dev-lite-alpha-v0.1.0, dev-metal27, generic, golden-gate-26B131, macpro71 | font_registry_golden_gate 5bf6a3d3 font-registry-26B131-20261115-e09b952363a1 |
 | golden-gate-hd4000-planes | r7 | product | oclp-hook | yes | alpha-v0.1.0-fold, alpha-v0.1.0, dev-alpha-v0.1.0, dev-beta-candidate-fold, dev-bs-test-fold-catalog, dev-bs-test-fold, dev-bs-test, dev-lite-alpha-v0.1.0, dev-metal27, golden-gate-26B131 | hd4000_planes bae5502e hd4000-planes-20261114-3030c66cd852 (m27-patcher 789a8c7d) |
 | golden-gate-hello | r11 | product | oclp-hook | yes | alpha-v0.1.0-fold, alpha-v0.1.0, dev-alpha-v0.1.0, dev-beta-candidate-fold, dev-bs-test-fold-catalog, dev-bs-test-fold, dev-bs-test, dev-lite-alpha-v0.1.0, dev-metal27, golden-gate-26B131, golden-gate | hello_metallib_golden_gate 0ff25dac hello-metallib-26B131-20261111-b4c0156d117e; libhelloblur 9c273f39 libhelloblur.dylib (m27-patcher f479d6c7) |
@@ -169,8 +169,10 @@ Undeclared: opencore-generic, opencore-macpro71, opencore-mbp92.
   - `Library/LaunchDaemons/local.m27.deep-sleep-off.plist`: from m27
 - **golden-gate-dyld-internal** r4
   - `usr/lib/dyld`: edited (1 edit) from m27 · macos27tool-runtime's x86_64 dyld (payload replace/dyld: 26B131's dyld with the libignition stage count fixed) (row m27_runtime)
-- **golden-gate-fat-kext-mount** r1
+- **golden-gate-fat-kext-mount** r2
   - `Library/Preferences/SystemConfiguration/com.apple.DiskArbitration.diskarbitrationd.plist`: from m27
+  - `Library/Preferences/FeatureFlags/Domain/FSKit.plist`: from m27
+  - `Library/Preferences/FeatureFlags/Domain/DiskArbitration.plist`: from m27
 - **golden-gate-font-registry** r11
   - `private/var/folders/zz/zyxvpxvq6csfxvn_n00000z000007r/C/com.apple.FontRegistry/fontregistry.user`: from m27 (row font_registry_golden_gate)
   - `Library/Application Support/PerUserSeed/fonts/fontregistry.user`: from m27 (row font_registry_golden_gate)

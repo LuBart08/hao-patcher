@@ -4,6 +4,10 @@
 # LiveFS/FSKit (README), so fskitd's mount() never returns and DiskArbitration queues every later mount of the
 # disk behind it. diskarbitrationd mounts with the kext a file system whose bundle lists "kext" in
 # FSImplementation (msdos.fs and exfat.fs list UserFS and kext) when DAMountMethod is "kext". Other keys are kept.
+# r2: DAMountMethod alone does not help on 26B131. The probe matches FAT to the FSKit module first (feature flags
+# FSKit/msdosUseFSKitModule and DiskArbitration/FSKitModulesProbe, on by default), and diskarbitrationd then runs
+# `mount -t msdos_fskit`, which fails ("No extension with fsShortName found"). The system overrides below turn both
+# flags off; they are read at boot (README).
 D="$DATA/Library/Preferences/SystemConfiguration"
 F="$D/com.apple.DiskArbitration.diskarbitrationd.plist"
 for d in "$DATA/Library/Preferences" "$D"; do
@@ -15,3 +19,17 @@ chown root:wheel "$F"
 chmod 644 "$F"
 plutil -lint "$F"
 plutil -p "$F"
+
+FF="$DATA/Library/Preferences/FeatureFlags"
+for d in "$FF" "$FF/Domain"; do
+    [ -d "$d" ] || { mkdir -p "$d"; chown root:wheel "$d"; chmod 755 "$d"; }
+done
+for pair in FSKit:msdosUseFSKitModule DiskArbitration:FSKitModulesProbe; do
+    G="$FF/Domain/${pair%%:*}.plist"
+    [ -f "$G" ] || plutil -create xml1 "$G"
+    plutil -replace "${pair#*:}" -json '{"Enabled":false}' "$G"
+    chown root:wheel "$G"
+    chmod 644 "$G"
+    plutil -lint "$G"
+    plutil -p "$G"
+done

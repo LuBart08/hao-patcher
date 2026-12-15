@@ -197,9 +197,11 @@ Revision r4, status product. [Recipe](../patches/golden-gate-dyld-internal/READM
 
 ## golden-gate-fat-kext-mount
 
-Revision r1, status product. [Recipe](../patches/golden-gate-fat-kext-mount/README.md)
+Revision r2, status product. [Recipe](../patches/golden-gate-fat-kext-mount/README.md)
 
 - `Library/Preferences/SystemConfiguration/com.apple.DiskArbitration.diskarbitrationd.plist`: whole file from m27. Data volume; apply.sh sets DAMountMethod to "kext", keeping every other key; root:wheel 0644. Seed (macOS changes it after install): Diskarbitrationd reads its other preferences (auto-mount, ownership) from the same file, and an administrator may add them after install.
+- `Library/Preferences/FeatureFlags/Domain/FSKit.plist`: whole file from m27. Data volume; apply.sh sets msdosUseFSKitModule = {Enabled = false}, keeping every other key; root:wheel 0644. Seed (macOS changes it after install): The system feature-flag override for the FSKit domain; an administrator may override other FSKit flags in the same file.
+- `Library/Preferences/FeatureFlags/Domain/DiskArbitration.plist`: whole file from m27. Data volume; apply.sh sets FSKitModulesProbe = {Enabled = false}, keeping every other key; root:wheel 0644. Seed (macOS changes it after install): The system feature-flag override for the DiskArbitration domain; an administrator may override other DiskArbitration flags in the same file.
 
 ## golden-gate-font-registry
 
