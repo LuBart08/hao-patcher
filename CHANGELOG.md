@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   detects, and a profile's `proven_models` needs every detected pack proven on its model.
 - `create-installer`'s "Which Mac" list now offers MacPro7,1 as a proven model after MacBookPro9,2, so "This Mac",
   the profile file and the generic image move down one; `test_installer` follows.
+- `installer.proven_models` sorts a checkout's proven models as release-cut does, so the default (first) choice is
+  MacBookPro9,2 with or without a release.json (target-file order had put MacPro7,1 first).
 
 ## [0.6.69] - 2026-12-15
 

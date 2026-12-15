@@ -110,7 +110,7 @@ def proven_models(release):
                 out.append(model)
         except DETECT.DetectError:
             continue
-    return out
+    return sorted(out)      # as release-cut writes "proven_models", so a checkout and a release default alike
 
 
 GENERIC_LABEL = 'the generic image: software graphics, no GPU acceleration; a test baseline'
