@@ -507,7 +507,7 @@ class CreateInstallerTest(unittest.TestCase):
         a = ns(dry_run=True)
         self.assertEqual(INST.create_installer(a, c, FakeMac()), 0)
         self.assertEqual(a.disk, 'disk4')
-        self.assertIn('Type a number from 1 to 4.', out.getvalue())   # 4: this checkout's generic image
+        self.assertIn('Type a number from 1 to 5.', out.getvalue())   # MacBookPro9,2, MacPro7,1, this Mac, other, generic
         self.assertIn('Type a number from 1 to 1.', out.getvalue())
         self.assertIn('no release.json beside m27', out.getvalue())
 
@@ -684,22 +684,22 @@ class CreateInstallerTest(unittest.TestCase):
         self.assertIn('holds no installer yet', x.exception.untouched)
 
     def test_this_mac_and_profile_file(self):
-        c, out, _ = console(['2', '1'])                 # This Mac (detected), first stick
+        c, out, _ = console(['3', '1'])                 # This Mac (detected; after the two proven models), first stick
         a = ns()
         self.assertEqual(INST.create_installer(a, c, FakeMac()), 0)
         self.assertEqual(a.profile_data['target'], 'mbp92')
         self.assertIn('intel-hd4000', out.getvalue())
-        # an Apple silicon Mac is not offered "This Mac"; the profile file is choice 2 there
+        # an Apple silicon Mac is not offered "This Mac"; the profile file is choice 3 there
         with tempfile.TemporaryDirectory() as d:
             prof = Path(d) / 'my mac.json'
             prof.write_text(json.dumps(DETECT.for_model('MacBookPro9,2')))
-            c, out, _ = console(['2', "'%s' " % prof, '1'])
+            c, out, _ = console(['3', "'%s' " % prof, '1'])
             a = ns()
             self.assertEqual(INST.create_installer(a, c, FakeMac(machine='arm64')), 0)
             self.assertNotIn('This Mac (', out.getvalue())
             self.assertEqual(a.profile, str(prof))
         # an Intel Mac this release has no target for: asked about the checkout's generic image, stops by default
-        c, _, _ = console(['2', ''])
+        c, _, _ = console(['3', ''])
         with self.assertRaises(CON.Stopped) as x:
             INST.create_installer(ns(), c, FakeMac(model='Macmini6,2', board=b'Mac-F65AE981FFA204ED\0'))
         self.assertIn('not one this release can install on', x.exception.what)

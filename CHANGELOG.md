@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `macOS27Tool detect` no longer reports the macpro71 pack as unproven on a MacPro7,1.
 - `packs/base.json` `proven_on` lists `MacPro7,1` too, on the same evidence: `base` is the pack the macpro71 target
   detects, and a profile's `proven_models` needs every detected pack proven on its model.
+- `create-installer`'s "Which Mac" list now offers MacPro7,1 as a proven model after MacBookPro9,2, so "This Mac",
+  the profile file and the generic image move down one; `test_installer` follows.
 
 ## [0.6.69] - 2026-12-15
 
