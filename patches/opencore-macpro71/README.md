@@ -37,7 +37,16 @@ a config that isn't this one (SMBIOS MacPro7,1, created).
 
 ## Validation
 
-NEEDS VALIDATION: no image built with r11 has been booted. Checked on the build Mac (2026-12-15): r11 run on a copy of
+Validated r11 on m27pc (MSI B460M, i5-10400, AX210, WD SN570 NVMe; 2026-12-15): the ESP of golden run
+`golden-26B131-20261215-132050-6fab50` (image `macpro71g-20261215`), with only m27pc's own serial/MLB/UUID/ROM put back,
+copied onto its SSD ESP (r10 moved aside to `EFI.r10-20261215`) and booted on its installed 27.2.1. It came up MacPro7,1
+with r11's boot-args and AirportItlwm 2.7.115, IntelBluetoothFirmware/IntelBTPatcher 2.6.4, BlueToolFixup 2.7.7,
+NVMeFix 1.1.3 and RestrictEvents 1.1.6 loaded. Wi-Fi joined natively (en1, 5 GHz 80 MHz 11ac, WPA2, -50 dBm). Bluetooth
+is on (firmware v13719) with its paired devices listed, and bluetoothd stayed up with no new crash report and no
+"IOGMD: not wired" (r9's panic loop). The NVMe SSD runs at x4 8 GT/s with APST and TRIM. No MacPro7,1 memory or
+expansion-slot notice appeared. Not checked from the shell: pairing a new device, audio over A2DP, AirDrop/Continuity.
+
+Before the boot, on the build Mac (2026-12-15): r11 run on a copy of
 r9's assembled ESP gives the stick EFI's 17 kexts, and every file but `config.plist` and these six kexts matches the
 stick. Kernel.Add has the same entries and the same Lilu-first order; the plug-ins after Lilu are ordered differently
 (the stick loads RestrictEvents and NVMeFix before CryptexFixup and VirtualSMC; IntelCommpage and M27Exec, from

@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.67] - 2026-12-15
+
+### Changed
+- `opencore-macpro71` r11 is validated. The r11 golden-run ESP booted m27pc:
+  - Native Wi-Fi works.
+  - Bluetooth is on and `bluetoothd` stays up, with no panic loop.
+  - NVMe runs at x4 with APST.
+  - No MacPro7,1 memory notice appeared.
+  - Pairing a new device, A2DP and Continuity were not checked.
+
 ## [0.6.66] - 2026-12-15
 
 ### Changed
