@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.71] - 2026-12-15
+
+### Added
+- README: a desktop screenshot of the PC on OpenCore r11 (`docs/images/m27pc/desktop.jpg`).
+  - It shows the Liquid Glass menu bar and Dock, the widgets, System Settings and Safari, at 2560 x 1440 on the
+    RX 580, scaled to 1600 px.
+  - The account name and picture, the photo widget and the weather location are blacked out.
+
 ## [0.6.70] - 2026-12-15
 
 ### Changed

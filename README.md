@@ -8,6 +8,12 @@ Current active development targets **Mac Pro 7,1 (`macpro71`)** — an Intel PC 
 
 Serial numbers, MAC addresses and device names are blacked out in the System Report screenshots; macOS itself hides the Wi-Fi network names.
 
+**Desktop** (2026-12-15, OpenCore r11 on the PC's SSD, 2560 × 1440 on the RX 580). Shown: Liquid Glass menu bar and
+Dock, desktop widgets, System Settings and Safari. The account name and picture, the photo widget and the weather
+location are blacked out.
+
+<img src="docs/images/m27pc/desktop.jpg" alt="macOS 27.2.1 desktop on the PC: Golden Gate wallpaper, Liquid Glass menu bar and Dock, calendar and weather widgets, System Settings at General and Safari on google.com" width="800">
+
 | About This Mac | System Report → Wi-Fi | System Report → Bluetooth |
 |---|---|---|
 | <img src="docs/images/m27pc/about.png" alt="About This Mac: Mac Pro, 2.9 GHz 6-core Intel Core i5, 16 GB 2667 MHz DDR4, macOS Golden Gate 27.2.1" width="200"> | <img src="docs/images/m27pc/sysreport-wifi.png" alt="System Report Wi-Fi: Intel 0x8086 0x24, itlwm 2.7.115, connected 802.11ac on channel 36" width="320"> | <img src="docs/images/m27pc/sysreport-bluetooth.png" alt="System Report Bluetooth: State On, THIRD_PARTY_DONGLE, firmware v13719, AirPods 4 paired" width="320"> |
