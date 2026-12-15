@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.69] - 2026-12-15
+
+### Added
+- `tools/macOS27Tool/data/release-keys.pub`: the owner's release signing key, an ssh-ed25519 key with
+  fingerprint `SHA256:22nvsxi+ZM5+K5eqVTl9FnYHINAX8gnMZQm06nRtJWw`. m27 checks `release.json.sig` and
+  `SHA256SUMS.sig` against it.
+  - It was generated on the build Mac. The private key and its passphrase stay out of the repository.
+  - A self-test confirms that `signing.verify` accepts its SSHSIG over namespace `hao-release` and refuses a
+    changed file.
+
 ## [0.6.68] - 2026-12-15
 
 ### Changed

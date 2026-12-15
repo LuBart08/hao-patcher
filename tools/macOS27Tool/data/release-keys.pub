@@ -1,0 +1,4 @@
+# The owner's release signing key (ssh-ed25519, SSHSIG namespace hao-release; docs/building.md).
+# Generated 2026-12-15 on the build Mac; private key ~/.ssh/hao-release/hao-release-ed25519 (passphrase in the login
+# keychain, "hao-release-ed25519 passphrase"). Fingerprint SHA256:22nvsxi+ZM5+K5eqVTl9FnYHINAX8gnMZQm06nRtJWw
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILuoXmlKjDH52exNFqMKg2JwQMI1EBqX3PHSkD+MgUFr hao-release macOS27-HacktinMac owner 2026-12-15
