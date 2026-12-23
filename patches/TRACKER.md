@@ -63,6 +63,7 @@ Optional: the patch's optional group (skipped when its inputs are missing or the
 | metal-compiler-compat | r12 | oclp-hook | product |  | x |  |  |  | **needs** | r12 2026-11-18 Row metal_compiler_compat is the same tools/live-text build at 46289f6d: build.json records com |
 | metal-metalold | r4 | oclp-hook | unfinished |  |  |  |  |  | **needs** | r4 2026-11-17 `requires`: os 26B131, donor 25G342, gpu intel-ivb (the HD 4000), cpu and firmware any; replaces |
 | metalold-selectors | r10 | oclp-hook | product |  | x | x |  |  | ok | r10 2026-11-18 Row metalold_selectors hashes and publishes only libmetalold-selectors.dylib (`# hash: release- |
+| opencore-elitebook840g8 | r1 | post | experiment |  |  |  |  |  | **needs** | r1 2026-12-23 New: the elitebook840g8 model's OpenCore from labrouss/EliteBook840G8: SMBIOS MacBookPro16,2 wit |
 | opencore-generic | r6 | post | experiment |  |  |  |  |  | **needs** | r6 2026-11-18 Test only: macos27tool-opencore knows the generic config from the generic target's `platform_dat |
 | opencore-macpro71 | r11 | post | product |  |  |  |  |  | ok | r11 2026-12-15 assembles again from pinned download rows (r10's `macpro71_stick_efi` is harvested, which a rel |
 | opencore-mbp92 | r5 | post | product |  | x | x |  |  | **needs** | r5 2026-11-17 HIDProxyKernelMatch.kext removed (r4): on hardware the Bluetooth HID-proxy devices stay stuck te |

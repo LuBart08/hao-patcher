@@ -9,7 +9,7 @@ A file made on the target lists what it is made *after* there. A *seed* file is 
 changes after install (`"content": "seed"` with a `"reason"`): `macOS27Tool verify` checks it is there with its
 attributes, not its bytes.
 
-67 of 70 patches declare their files so far.
+67 of 71 patches declare their files so far.
 
 ## darwin27-kernel
 
@@ -335,7 +335,7 @@ Revision r2, status product. [Recipe](../patches/golden-gate-metal-gva/README.md
 
 Revision r23, status product. [Recipe](../patches/golden-gate-metal-libraries/README.md)
 
-- 11 whole files from m27 (row metallib_repairs_golden_gate), under `System/` (for example `Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSImage.framework/Versions/A/Resources/default.metallib`). The build's own library, already rewritten by cache/metallib (profiles/metallib-repairs-golden-gate.txt) so the HD 4000 compiler accepts it; installed whole, and only over the System library its SOURCES line names (or OCLP's copy on the same build). Listed by `patches.py explain golden-gate-metal-libraries`.
+- 11 whole files from m27 (row metallib_repairs_golden_gate), under `System/` (for example `Library\Frameworks\MetalPerformanceShaders.framework\Versions\A\Frameworks\MPSImage.framework\Versions\A\Resources\default.metallib`). The build's own library, already rewritten by cache/metallib (profiles/metallib-repairs-golden-gate.txt) so the HD 4000 compiler accepts it; installed whole, and only over the System library its SOURCES line names (or OCLP's copy on the same build). Listed by `patches.py explain golden-gate-metal-libraries`.
 - `System/Library/Extensions/AppleIntelGraphicsShared.bundle/Contents/Resources/runtime.igil64.split`: whole file from m27 (row metal_quad_runtime_golden_gate). OCLP's Intel shader runtime extended with the SIMD and quad helpers MPS and MetalFX kernels call (cache/metallib make runtime-build); installed whole.
 - `System/Library/Extensions/AppleIntelHD4000GraphicsGLDriver.bundle/Contents/MacOS/iCBE.dylib`: whole file from m27 (row metal_quad_runtime_golden_gate). OCLP's compiler with two 1-byte edits in Convert_ACTIVE_CHANNEL_MASK (cache/metallib/lib/compiler_mask.py), then ad-hoc signed; installed whole.
 
@@ -400,14 +400,14 @@ Revision r5, status experiment. [Recipe](../patches/golden-gate-root-launchservi
 
 Revision r17, status product. [Recipe](../patches/golden-gate-shader-caches/README.md)
 
-- 72 whole files from m27 (row shader_caches_golden_gate), under `Library/Application Support/PerUserSeed/metal/` (for example `com.apple.LoginItems-Settings.extension/com.apple.metal/0_0/functions.data`). Per-user Metal tree; golden-gate-user-seed copies it into each new account. Listed by `patches.py explain golden-gate-shader-caches`.
-- 46 whole files from m27 (row shader_caches_golden_gate), under `private/var/folders/zz/` (for example `zyxvpxvq6csfxvn_n0000000000000/C/com.apple.Language-Chooser/com.apple.metal/0_0/functions.data`). System account's Metal shader cache, from data.tar (owner as harvested). Seed (macOS changes it after install): Metal appends to this shader cache on first GPU use. Listed by `patches.py explain golden-gate-shader-caches`.
+- 72 whole files from m27 (row shader_caches_golden_gate), under `Library\Application Support\PerUserSeed\metal/` (for example `com.apple.LoginItems-Settings.extension\com.apple.metal\0_0\functions.data`). Per-user Metal tree; golden-gate-user-seed copies it into each new account. Listed by `patches.py explain golden-gate-shader-caches`.
+- 46 whole files from m27 (row shader_caches_golden_gate), under `private\var\folders\zz/` (for example `zyxvpxvq6csfxvn_n0000000000000\C\com.apple.Language-Chooser\com.apple.metal\0_0\functions.data`). System account's Metal shader cache, from data.tar (owner as harvested). Seed (macOS changes it after install): Metal appends to this shader cache on first GPU use. Listed by `patches.py explain golden-gate-shader-caches`.
 
 ## golden-gate-shared-cache
 
 Revision r11, status product. [Recipe](../patches/golden-gate-shared-cache/README.md)
 
-- 33 whole files from m27 (row rebuilt_cache), under `System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld/` (for example `dyld_shared_cache_x86_64.01`). Rebuilt x86_64 shared cache, B family (subcache), in the new sealed OS cryptex (os.dmg, os.clone.dmg) in place of the x86_64 family golden-gate-userspace built; re-signed with 4 KiB pages unless it already is, the model gates renamed in it when the image has them; owner, mode and flags of the old main cache file. Listed by `patches.py explain golden-gate-shared-cache`.
+- 33 whole files from m27 (row rebuilt_cache), under `System\Volumes\Preboot\Cryptexes\OS\System\Library\dyld/` (for example `dyld_shared_cache_x86_64.01`). Rebuilt x86_64 shared cache, B family (subcache), in the new sealed OS cryptex (os.dmg, os.clone.dmg) in place of the x86_64 family golden-gate-userspace built; re-signed with 4 KiB pages unless it already is, the model gates renamed in it when the image has them; owner, mode and flags of the old main cache file. Listed by `patches.py explain golden-gate-shared-cache`.
 - `System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld/dyld_shared_cache_x86_64`: whole file from m27 (row rebuilt_cache). Rebuilt x86_64 shared cache, B family (main file), in the new sealed OS cryptex (os.dmg, os.clone.dmg) in place of the x86_64 family golden-gate-userspace built; re-signed with 4 KiB pages unless it already is, the model gates renamed in it when the image has them; owner, mode and flags of the old main cache file.
 - `System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld/dyld_shared_cache_x86_64.atlas`: whole file from m27 (row rebuilt_cache). Rebuilt x86_64 shared cache, B family (atlas), in the new sealed OS cryptex (os.dmg, os.clone.dmg) in place of the x86_64 family golden-gate-userspace built; owner, mode and flags of the old main cache file.
 - `System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld/dyld_shared_cache_x86_64.map`: whole file from m27 (row rebuilt_cache). Rebuilt x86_64 shared cache, B family (map), in the new sealed OS cryptex (os.dmg, os.clone.dmg) in place of the x86_64 family golden-gate-userspace built; owner, mode and flags of the old main cache file.
@@ -417,7 +417,7 @@ Revision r11, status product. [Recipe](../patches/golden-gate-shared-cache/READM
 
 Revision r5, status experiment. [Recipe](../patches/golden-gate-shared-cache-catalog/README.md)
 
-- 33 whole files from m27 (row rebuilt_cache_catalog), under `System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld/` (for example `dyld_shared_cache_x86_64.01`). Rebuilt x86_64 shared cache, B+catalog family (subcache), in the new sealed OS cryptex (os.dmg, os.clone.dmg) in place of the x86_64 family golden-gate-userspace built; re-signed with 4 KiB pages unless it already is, the model gates renamed in it when the image has them; owner, mode and flags of the old main cache file. Listed by `patches.py explain golden-gate-shared-cache-catalog`.
+- 33 whole files from m27 (row rebuilt_cache_catalog), under `System\Volumes\Preboot\Cryptexes\OS\System\Library\dyld/` (for example `dyld_shared_cache_x86_64.01`). Rebuilt x86_64 shared cache, B+catalog family (subcache), in the new sealed OS cryptex (os.dmg, os.clone.dmg) in place of the x86_64 family golden-gate-userspace built; re-signed with 4 KiB pages unless it already is, the model gates renamed in it when the image has them; owner, mode and flags of the old main cache file. Listed by `patches.py explain golden-gate-shared-cache-catalog`.
 - `System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld/dyld_shared_cache_x86_64`: whole file from m27 (row rebuilt_cache_catalog). Rebuilt x86_64 shared cache, B+catalog family (main file), in the new sealed OS cryptex (os.dmg, os.clone.dmg) in place of the x86_64 family golden-gate-userspace built; re-signed with 4 KiB pages unless it already is, the model gates renamed in it when the image has them; owner, mode and flags of the old main cache file.
 - `System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld/dyld_shared_cache_x86_64.atlas`: whole file from m27 (row rebuilt_cache_catalog). Rebuilt x86_64 shared cache, B+catalog family (atlas), in the new sealed OS cryptex (os.dmg, os.clone.dmg) in place of the x86_64 family golden-gate-userspace built; owner, mode and flags of the old main cache file.
 - `System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld/dyld_shared_cache_x86_64.map`: whole file from m27 (row rebuilt_cache_catalog). Rebuilt x86_64 shared cache, B+catalog family (map), in the new sealed OS cryptex (os.dmg, os.clone.dmg) in place of the x86_64 family golden-gate-userspace built; owner, mode and flags of the old main cache file.
@@ -427,7 +427,7 @@ Revision r5, status experiment. [Recipe](../patches/golden-gate-shared-cache-cat
 
 Revision r2, status product. [Recipe](../patches/golden-gate-shared-cache-install/README.md)
 
-- 36 whole files from m27, under `System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld/` (for example `dyld_shared_cache_x86_64`). Generated and verified during installation from the target System and pinned cache inputs; installed by the shared-cache fold recipe. Listed by `patches.py explain golden-gate-shared-cache-install`.
+- 36 whole files from m27, under `System\Volumes\Preboot\Cryptexes\OS\System\Library\dyld/` (for example `dyld_shared_cache_x86_64`). Generated and verified during installation from the target System and pinned cache inputs; installed by the shared-cache fold recipe. Listed by `patches.py explain golden-gate-shared-cache-install`.
 - `System/Library/CoreServices/golden-gate-shared-cache.json`: whole file from m27. Generated and verified during installation from the target System and pinned cache inputs; installed by the shared-cache fold recipe. Installed mode 0644, owner root:wheel.
 
 ## golden-gate-store
@@ -886,4 +886,4 @@ Revision r5, status product. [Recipe](../patches/rec-wifi-autojoin/README.md)
 
 ## Not declared yet
 
-opencore-generic, opencore-macpro71, opencore-mbp92
+opencore-elitebook840g8, opencore-generic, opencore-macpro71, opencore-mbp92

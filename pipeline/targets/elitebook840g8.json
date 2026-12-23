@@ -1,0 +1,311 @@
+{
+ "model": "MacBookPro16,2",
+ "board_id": "Mac-5F9802EFE386AA28",
+ "gpu": "Intel Iris Xe (Tiger Lake, 8086:9a49)",
+ "comment": "elitebook840g8: an HP EliteBook 840 G8 (Intel Tiger Lake: Core i5-1135G7/i5-1145G7/i7-1165G7/i7-1185G7, Intel Iris Xe iGPU 8086:9a49, Intel AX201 CNVi Wi-Fi 8086:a0f0 / Bluetooth 8087:0026, Realtek ALC285 audio, Synaptics I2C touchpad, HP T37 firmware) started as a MacBookPro16,2: the SMBIOS the elitebook840g8 pack OpenCore configuration gives it. Tahoe supports MacBookPro16,2 natively, so its donors and OCLP base config fit, and the machine has no Apple firmware and no T2. Its working reference is labrouss/EliteBook840G8 (OpenCore 1.0.8, booted on Ventura, Sonoma, Sequoia and Tahoe).",
+ "generic": true,
+ "efi_build": {
+  "base": "qemu_reference",
+  "extra_drivers": [
+   "ResetNvramEntry.efi"
+  ],
+  "comment": "Same ESP base as generic and macpro71: the qemu_reference_efi row (OpenCore on OVMF: EFI/BOOT/BOOTx64.efi, the path non-Apple firmware starts) with the pinned OpenCore release binaries; the EliteBook UEFI starts that path, there is no Apple firmware. opencore-elitebook840g8 and macos27tool-opencore complete it."
+ },
+ "facts": {
+  "gpu": [
+   "intel-tgl"
+  ],
+  "firmware": "none",
+  "cpu": {
+   "class": "Tiger Lake",
+   "why": "The CPUs this target covers: Intel Tiger Lake (i5-1135G7/i5-1145G7/i7-1165G7/i7-1185G7): at least the Ivy Bridge baseline plus SSE4.2, POPCNT, AES, AVX 1.0, AVX2, FMA, BMI1/2 and MOVBE. AVX2 is why the pack boot-args carry -crypt_force_avx.",
+   "flags": [
+    "FPU",
+    "VME",
+    "DE",
+    "PSE",
+    "TSC",
+    "MSR",
+    "PAE",
+    "MCE",
+    "CX8",
+    "APIC",
+    "SEP",
+    "MTRR",
+    "PGE",
+    "MCA",
+    "CMOV",
+    "PAT",
+    "PSE36",
+    "CLFSH",
+    "MMX",
+    "FXSR",
+    "SSE",
+    "SSE2",
+    "SSE3",
+    "PCLMULQDQ",
+    "SSSE3",
+    "CX16",
+    "SSE4.1",
+    "SSE4.2",
+    "x2APIC",
+    "POPCNT",
+    "AES",
+    "XSAVE",
+    "OSXSAVE",
+    "TSCTMR",
+    "AVX1.0",
+    "RDRAND",
+    "F16C",
+    "AVX2",
+    "FMA",
+    "BMI1",
+    "BMI2",
+    "MOVBE",
+    "FSGSBASE",
+    "ERMS",
+    "INVPCID",
+    "SMEP",
+    "SMAP",
+    "RDSEED",
+    "ADX"
+   ]
+  }
+ },
+ "platform_data": {
+  "opencore_generic": true,
+  "opencore_elitebook840g8": true,
+  "kext_provenance": {
+   "RTCMemoryFixup.kext": {
+    "kind": "user-supplied",
+    "source": "labrouss/EliteBook840G8 EFI/OC/Kexts (RTCMemoryFixup 1.0.7): patches/opencore-elitebook840g8/src/kexts/RTCMemoryFixup.kext",
+    "files": {
+     "Contents/Info.plist": "936b9aaf27ed1c1693b1b271b73479be0f3da86dfc6b75a5bbba5cf707d13af5",
+     "Contents/MacOS/RTCMemoryFixup": "1ced8729a787042135079a1b57f40b1dfa84241b9f25eb28b3affd8b32f859d3"
+    }
+   },
+   "SMCProcessor.kext": {
+    "kind": "user-supplied",
+    "source": "labrouss/EliteBook840G8 EFI/OC/Kexts/VirtualSMC.kext/Contents/Plugins (VirtualSMC 1.3.8 plugin SMCProcessor): patches/opencore-elitebook840g8/src/kexts/SMCProcessor.kext",
+    "files": {
+     "Contents/Info.plist": "82291d0ecdf69d81a535dba2c352dd74c1189d01b6bb0955e924ae27e69e0136",
+     "Contents/MacOS/SMCProcessor": "87b0c5497af7a4397180e351073ba047ff2683be95768f1f231589683e4edebe"
+    }
+   },
+   "SMCLightSensor.kext": {
+    "kind": "user-supplied",
+    "source": "labrouss/EliteBook840G8 EFI/OC/Kexts/VirtualSMC.kext/Contents/Plugins (VirtualSMC 1.3.8 plugin SMCLightSensor): patches/opencore-elitebook840g8/src/kexts/SMCLightSensor.kext",
+    "files": {
+     "Contents/Info.plist": "a7f9e6177b808337149d7daa93910ac97c112cec3488dd4945c37979b12ac1b9",
+     "Contents/MacOS/SMCLightSensor": "7e79a2a4cff8a7489bc7ecbde7b64488c1adddd3598647fb5200b03fd9722f07"
+    }
+   },
+   "USBMap.kext": {
+    "kind": "user-supplied",
+    "source": "labrouss/EliteBook840G8 EFI/OC/Kexts (USBMap 1.0 (data-only USB port map)): patches/opencore-elitebook840g8/src/kexts/USBMap.kext",
+    "files": {
+     "Contents/Info.plist": "a931ad2a3d755d93e84508fb7ca4a7d35c2f647a0ef1a7238db347b32c29876b"
+    }
+   },
+   "TGLDmic.kext": {
+    "kind": "user-supplied",
+    "source": "labrouss/EliteBook840G8 EFI/OC/Kexts (labrouss TGLDmic 0.4.11): patches/opencore-elitebook840g8/src/kexts/TGLDmic.kext",
+    "files": {
+     "Contents/_CodeSignature/CodeResources": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b",
+     "Contents/Info.plist": "294041af4cba8131d253354c57c4da28632f4eb86899851b9a220c2f4d170a42",
+     "Contents/MacOS/TGLDmic": "aaa1600c0e00fe9b940b1ea7801cdd338525388bab0bd6ec98fdef8887ea0e1f"
+    }
+   },
+   "BrightnessKeys.kext": {
+    "kind": "user-supplied",
+    "source": "labrouss/EliteBook840G8 EFI/OC/Kexts (BrightnessKeys 1.0.3): patches/opencore-elitebook840g8/src/kexts/BrightnessKeys.kext",
+    "files": {
+     "Contents/Info.plist": "767f949bfa37bdc828bec23a2f0bf9ef702603bd0efb653adc4cc001ceca0ed0",
+     "Contents/MacOS/BrightnessKeys": "f466dbc675d0af9676b887c1cdab62f1f4739b5f37d377e9d82040f1e1112692"
+    }
+   },
+   "CpuTscSync.kext": {
+    "kind": "user-supplied",
+    "source": "labrouss/EliteBook840G8 EFI/OC/Kexts (CpuTscSync 1.1.2): patches/opencore-elitebook840g8/src/kexts/CpuTscSync.kext",
+    "files": {
+     "Contents/Info.plist": "ff520713f68d57d693243ecd450cdefccacb219c3268a56b9d86ed689fea1e1c",
+     "Contents/MacOS/CpuTscSync": "e8d189862cf81fb1e5986479046a80e9b04ecd98ac99b3d2e065bab75ccb3b9a"
+    }
+   },
+   "ECEnabler.kext": {
+    "kind": "user-supplied",
+    "source": "labrouss/EliteBook840G8 EFI/OC/Kexts (ECEnabler 1.0.6): patches/opencore-elitebook840g8/src/kexts/ECEnabler.kext",
+    "files": {
+     "Contents/Info.plist": "b547b4255c09081a714d12406422ebfc3ca6b1bd2b2a2cc2f2724178cb1c0ecf",
+     "Contents/MacOS/ECEnabler": "af2a3a6790a37f5ba71fbeaebc4e4e0d4f44cbbd6966089f0a8f7a454175213a"
+    }
+   },
+   "VoodooI2C.kext": {
+    "kind": "user-supplied",
+    "source": "labrouss/EliteBook840G8 EFI/OC/Kexts (VoodooI2C 2.9.1): patches/opencore-elitebook840g8/src/kexts/VoodooI2C.kext",
+    "files": {
+     "Contents/Info.plist": "a626913854fb6cb8e736a1ec184033e9fd7772095173dac7c60d5776f1e0136a",
+     "Contents/MacOS/VoodooI2C": "78213b539c31a158bd3fce3fea7bf0da8380c442a94f2b13ddd91d43717c9037",
+     "Contents/PlugIns/VoodooGPIO.kext/Contents/_CodeSignature/CodeResources": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b",
+     "Contents/PlugIns/VoodooGPIO.kext/Contents/Info.plist": "e16709c9bc30545ed84857be7a1e7d88da4641349301d093ba62a421aa70812a",
+     "Contents/PlugIns/VoodooGPIO.kext/Contents/MacOS/VoodooGPIO": "4fabb5f4704f62956931abc84ea8248202d0a4a44546c7062a9e6665aa8423da",
+     "Contents/PlugIns/VoodooI2CServices.kext/Contents/_CodeSignature/CodeResources": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b",
+     "Contents/PlugIns/VoodooI2CServices.kext/Contents/Info.plist": "d2673dc757b113df1df0ef1c8a218d80b9c5aef6abe5f515a64787a8cd10cc66",
+     "Contents/PlugIns/VoodooI2CServices.kext/Contents/MacOS/VoodooI2CServices": "20c1544ab48ea9fdfb3498436e23d76f11d309d5adcdc8a4da35f8e4be7945f5",
+     "Contents/PlugIns/VoodooInput.kext/Contents/_CodeSignature/CodeResources": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b",
+     "Contents/PlugIns/VoodooInput.kext/Contents/Info.plist": "8eb279b036ced4bc790132d5839322b97f62d0a91f334092e6a098d7fed43f37",
+     "Contents/PlugIns/VoodooInput.kext/Contents/MacOS/VoodooInput": "fbdd452f575139cd32c56a4b059b794be884262fb8e335d469dd4bfe4004853f"
+    }
+   },
+   "VoodooI2CHID.kext": {
+    "kind": "user-supplied",
+    "source": "labrouss/EliteBook840G8 EFI/OC/Kexts (VoodooI2CHID 1.0): patches/opencore-elitebook840g8/src/kexts/VoodooI2CHID.kext",
+    "files": {
+     "Contents/_CodeSignature/CodeResources": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b",
+     "Contents/Info.plist": "5c9e6eea43bcfb48740a860b6a622579b7b837afe93825d093b38c3be206c807",
+     "Contents/MacOS/VoodooI2CHID": "65975f7018ef10e2f058f46492f52fe49a5e5e2680dc7cf66af12b167f1d7f0a"
+    }
+   },
+   "VoodooI2CSynaptics.kext": {
+    "kind": "user-supplied",
+    "source": "labrouss/EliteBook840G8 EFI/OC/Kexts (VoodooI2CSynaptics 1.0): patches/opencore-elitebook840g8/src/kexts/VoodooI2CSynaptics.kext",
+    "files": {
+     "Contents/_CodeSignature/CodeResources": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b",
+     "Contents/Info.plist": "0bc10eae840c98668e1d21fea826cef8e5fab3de9b8d990b4422a03c82e56072",
+     "Contents/MacOS/VoodooI2CSynaptics": "85ca5cb8234ed556aef64335d1880ded094cee79cdeb421cd95fadc71586b42f"
+    }
+   },
+   "SMCBatteryManager.kext": {
+    "kind": "user-supplied",
+    "source": "labrouss/EliteBook840G8 EFI/OC/Kexts (SMCBatteryManager 1.3.8): patches/opencore-elitebook840g8/src/kexts/SMCBatteryManager.kext",
+    "files": {
+     "Contents/Info.plist": "99f711358e27a5307f430472360ce99648f850bb0307ed84d7eaa6b014417f26",
+     "Contents/MacOS/SMCBatteryManager": "2f0b3525cd85e803b8247ff959f16e3f434d3b8126328e11086b9c0bfddf9216",
+     "Contents/Resources/SSDT-BATC.dsl": "e66bbd57e5c6ef0ddbc3a6e51f68fe875d84709b73d4772e1c193269f2a89e4b"
+    }
+   },
+   "VoodooPS2Controller.kext": {
+    "kind": "user-supplied",
+    "source": "labrouss/EliteBook840G8 EFI/OC/Kexts (VoodooPS2Controller 2.3.7): patches/opencore-elitebook840g8/src/kexts/VoodooPS2Controller.kext",
+    "files": {
+     "Contents/Info.plist": "8aa06881627cd459cdf293a2903037d2df47548ee5b3c66be179f86375fb3aa7",
+     "Contents/MacOS/VoodooPS2Controller": "f78d6bf95fb403eccdebf3590015606d5ce4ea73bb78c3f1f20f03ce037b4e24",
+     "Contents/PlugIns/VoodooInput.kext/Contents/_CodeSignature/CodeResources": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b",
+     "Contents/PlugIns/VoodooInput.kext/Contents/Info.plist": "fd8d708b536ee2fc0937d96d2ec2346d18b61bf18d873ca39234b4257826f9bd",
+     "Contents/PlugIns/VoodooInput.kext/Contents/MacOS/VoodooInput": "0fc8f18ed84ac3ba5141e19c89e498cc53c05adbb1e29950783071064e59e1f6",
+     "Contents/PlugIns/VoodooPS2Keyboard.kext/Contents/Info.plist": "2fc964e03056dbd290df3891f8d105eab9bdd471160db2cdf2b21fdd634fbf87",
+     "Contents/PlugIns/VoodooPS2Keyboard.kext/Contents/MacOS/VoodooPS2Keyboard": "b55758219af1b12b1c0e5e116ff1ee65dc5d8484086e5231103c242a5858a1e5",
+     "Contents/PlugIns/VoodooPS2Mouse.kext/Contents/Info.plist": "7618e2f0e2fcfa0472fa4b34781920fb478ec55a82e6979d5fc0dcede00f43f7",
+     "Contents/PlugIns/VoodooPS2Mouse.kext/Contents/MacOS/VoodooPS2Mouse": "d729d7ba0def0e3c71ded9b4908a1752ac4784c93e631fc7f07fcf7b9fdf89e2",
+     "Contents/PlugIns/VoodooPS2Trackpad.kext/Contents/Info.plist": "1ec54c8c364bbd407c772039b33e38e538752b9de84f6320ee5c43050aedd9f0",
+     "Contents/PlugIns/VoodooPS2Trackpad.kext/Contents/MacOS/VoodooPS2Trackpad": "718585e226a091298ad1c5a674e53205be30249979838cea1ba18eb298175eb1"
+    }
+   },
+   "AirportItlwm-Tahoe.kext": {
+    "kind": "user-supplied",
+    "source": "labrouss/EliteBook840G8 EFI/OC/Kexts (AirportItlwm Tahoe 2.4.0): patches/opencore-elitebook840g8/src/kexts/AirportItlwm-Tahoe.kext",
+    "files": {
+     "Contents/Info.plist": "7c40b4f5357b2285ddba9d2f650d639aed13fbb2b046fb3746be98ebaf258770",
+     "Contents/MacOS/AirportItlwm": "259bac9432bffa8bf9c73411d8ac8f4a854552375e9f60ba0870ea3151ed973c"
+    }
+   },
+   "IntelBTUnified.kext": {
+    "kind": "user-supplied",
+    "source": "labrouss/EliteBook840G8 EFI/OC/Kexts (IntelBTUnified 1.0.0): patches/opencore-elitebook840g8/src/kexts/IntelBTUnified.kext",
+    "files": {
+     "Contents/Info.plist": "7fee12591f95d7625f89ecc3e705a5967273b10a2feae3cbaedb692ff4683149",
+     "Contents/MacOS/IntelBTUnified": "2dc996c3ec80e479991d15de77a6f8e5f7dd6e8752ed21452c6f9a52188b6a58"
+    }
+   },
+   "WhateverXe.kext": {
+    "kind": "user-supplied",
+    "source": "labrouss/EliteBook840G8 EFI/OC/Kexts (WhateverXe 0.8.6): patches/opencore-elitebook840g8/src/kexts/WhateverXe.kext",
+    "files": {
+     "Contents/Info.plist": "36b93bb1ae4a37249c367d23cdf23ed7de1022b8ea349044b9ae2f7f2d8fa554",
+     "Contents/MacOS/WhateverXe": "45cf563bc56fcf6802e4d25066929762cc235db3122ffa65439702abe543663e"
+    }
+   },
+   "S0ixStandby.kext": {
+    "kind": "user-supplied",
+    "source": "labrouss/EliteBook840G8 EFI/OC/Kexts (S0ixStandby 0.5.19): patches/opencore-elitebook840g8/src/kexts/S0ixStandby.kext",
+    "files": {
+     "Contents/Info.plist": "265e0cdcdf8cf25fd0ce8c624f50cb278229abcc3c90061caa1e12b8c36183d5",
+     "Contents/MacOS/S0ixStandby": "9a7b315e4ca5460a4b56121246077ca60e01c1d332884785b489119f3a215888"
+    }
+   },
+   "AppleALC.kext": {
+    "kind": "upstream-release",
+    "source": "AppleALC 1.9.8 RELEASE (acidanthera): pipeline/inputs/common/appleac_release",
+    "files": {
+     "Contents/Info.plist": "55a7b8ff8868f7eba08acda3d7926a28f0a797780fdd73b0e155f157e122b185",
+     "Contents/MacOS/AppleALC": "690b96189491b9d6f64aa552da6684714d80ade4ad4ec9027251c3257a2d16e8"
+    }
+   }
+  },
+  "opencore_reasons": {
+   "acpi:SSDT-PNLF.aml": "backlight control (PNLF) for the EliteBook internal display: from labrouss/EliteBook840G8 working EFI",
+   "acpi:SSDT-ALS0.aml": "fake ambient light sensor (ALS0) macOS expects for display brightness: from the working EFI",
+   "acpi:SSDT-EC.aml": "fake embedded controller device macOS needs: from the working EFI",
+   "acpi:SSDT-HPET.aml": "HPET interrupts for the audio codec and legacy devices: from the working EFI",
+   "acpi:SSDT-PLUG.aml": "CPU power management plugin-type=1 on the first CPU object: from the working EFI",
+   "acpi:SSDT-PMC.aml": "Apple-compatible power management controller (PMCR): from the working EFI",
+   "acpi:SSDT-RTCAWAC.aml": "disables the AWAC clock and enables the legacy RTC: from the working EFI",
+   "acpi:SSDT-SBUS-MCHC.aml": "SMBus device (SBUS) and memory controller (MCHC) macOS expects: from the working EFI",
+   "acpi:SSDT-USB-Reset.aml": "hides the firmware's xHCI root hub (RHUB _STA) so macOS builds its own; USBMap maps the ports: from the working EFI",
+   "acpi:SSDT-USBX.aml": "USB power properties (USBX) macOS expects for a MacBook: from the working EFI",
+   "acpi:SSDT-XOSI.aml": "answers _OSI for the OS list the DSDT patch renames to XOSI: from the working EFI",
+   "acpi:SSDT-TBT4.aml": "Thunderbolt 4 root ports (00:07.0/00:07.1) so PCIe tunnelling and hot-plug work: from the working EFI",
+   "acpi:SSDT-GPRW.aml": "GPRW wake fix, with the GPRW -> XPRW DSDT patch: from the working EFI",
+   "acpi:SSDT-PTSWAK.aml": "sleep/wake (_PTS/_WAK) extension, with the renaming DSDT patches: from the working EFI",
+   "acpi:SSDT-BKEY.aml": "brightness keys over the HP hotkeys (Notify DD1F): from the working EFI",
+   "acpi:SSDT-BTEN.aml": "power-cycles the CNVi Bluetooth core (\\_SB.PC00.SBTE 0/1) at boot: clears firmware left by Linux/Windows, which broke Bluetooth on macOS: from the working EFI",
+   "acpi:SSDT-DEEPIDLE.aml": "deep idle support (Tiger Lake): from the working EFI",
+   "acpi:SSDT-BATFULL.aml": "battery full-charge handling (BAT0 _BST -> XBST): from the working EFI",
+   "kext:RTCMemoryFixup.kext": "protects HP T37's CMOS/RTC memory from AppleRTC (rtcfx_exclude=80-AB, DisableRtcChecksum); the BIOS reports Real-Time Clock Power Loss (005) without it: from the working EFI",
+   "kext:SMCProcessor.kext": "VirtualSMC plug-in: CPU temperature and voltage sensors: from the working EFI",
+   "kext:SMCLightSensor.kext": "VirtualSMC plug-in: ambient light sensor (SSDT-ALS0): from the working EFI",
+   "kext:USBMap.kext": "USB port map of the EliteBook 840 G8 (mapped on Linux; includes the usb-port-number/usb-port-type keys macOS Tahoe requires): from the working EFI",
+   "kext:AppleALC.kext": "Realtek ALC285 audio on HDEF (PCI 00:1f.3), layout-id 11 (alcid=11, alc-delay=1000): Acidanthera 1.9.8 RELEASE from the pinned row appleac_release, the version the working EFI has",
+   "kext:TGLDmic.kext": "internal 4-mic array on the Tiger Lake Smart Sound DSP (-tgldmic); the TGLDmic Core Audio plug-in is installed once per macOS from labrouss/TGLDmic: from the working EFI",
+   "kext:BrightnessKeys.kext": "brightness keys handled by the ACPI hotkeys (SSDT-BKEY): from the working EFI",
+   "kext:CpuTscSync.kext": "keeps CPU TSC in sync across cores on this Tiger Lake laptop: from the working EFI",
+   "kext:ECEnabler.kext": "reads the battery EC fields longer than 8 bits for SMCBatteryManager: from the working EFI",
+   "kext:VoodooI2C.kext": "Synaptics touchpad over I2C on the EliteBook Tiger Lake I2C controller (-vi2c-force-polling): from the working EFI",
+   "kext:VoodooI2C.kext/Contents/PlugIns/VoodooInput.kext": "VoodooI2C plug-in: input events for the Synaptics touchpad: from the working EFI",
+   "kext:VoodooI2C.kext/Contents/PlugIns/VoodooI2CServices.kext": "VoodooI2C plug-in: shared I2C services: from the working EFI",
+   "kext:VoodooI2C.kext/Contents/PlugIns/VoodooGPIO.kext": "VoodooI2C plug-in: GPIO interrupts for the touchpad: from the working EFI",
+   "kext:VoodooI2CHID.kext": "HID over I2C for the touchpad: from the working EFI",
+   "kext:VoodooI2CSynaptics.kext": "the Synaptics touchpad driver plug-in for VoodooI2C: from the working EFI",
+   "kext:SMCBatteryManager.kext": "battery level and charge in macOS (with ECEnabler): from the working EFI",
+   "kext:VoodooPS2Controller.kext": "the laptop's PS/2 keyboard: from the working EFI",
+   "kext:VoodooPS2Controller.kext/Contents/PlugIns/VoodooPS2Keyboard.kext": "VoodooPS2Controller plug-in: the PS/2 keyboard: from the working EFI",
+   "kext:AirportItlwm-Tahoe.kext": "Intel AX201 Wi-Fi (CNVi 8086:a0f0) as native AirPort on macOS 26/27 (Tahoe variant 2.4.0, loaded from Darwin 25): from the working EFI",
+   "kext:IntelBTUnified.kext": "Intel AX201 CNVi Bluetooth (8087:0026): from the working EFI",
+   "kext:WhateverXe.kext": "Intel Iris Xe graphics (Tiger Lake 8086:9a49) with Metal (-allow3d, -disablegfxfirmware, -igfxdvmt, -wegnoegpu): from the working EFI",
+   "kext:S0ixStandby.kext": "sleep/standby support for this EliteBook (S0ix): from the working EFI",
+   "device:PciRoot(0x0)/Pci(0x1F,0x3)": "Realtek ALC285 audio (HDEF, PCI 00:1f.3): AppleALC layout-id 11, device-id c8340000, model and slot name, as the working EFI sets them",
+   "device:PciRoot(0x0)/Pci(0x2,0x0)": "Intel Iris Xe iGPU (PCI 00:02.0): WhateverXe framebuffer patch (framebuffer-patch-enable, stolen memory), as the working EFI sets it",
+   "device:PciRoot(0x0)/Pci(0x7,0x0)": "Thunderbolt 4 root port 00:07.0: RMVP + built-in so its PCIe tunnels (dock, hot-plug) work, as the working EFI sets it",
+   "device:PciRoot(0x0)/Pci(0x7,0x1)": "Thunderbolt 4 root port 00:07.1: RMVP + built-in so its PCIe tunnels (dock, hot-plug) work, as the working EFI sets it",
+   "booter-quirk:RebuildAppleMemoryMap": "rebuilds the UEFI memory map into the layout macOS accepts (HP T37 firmware, working EFI)",
+   "booter-quirk:SyncRuntimePermissions": "syncs the runtime permissions with the rebuilt memory map (HP T37 firmware, working EFI)",
+   "kernel-quirk:AppleXcpmExtraMsrs": "HP T37 firmware leaves extra MSRs locked; skips the XCPM writes that would fault (working EFI)",
+   "kernel-quirk:DisableRtcChecksum": "HP T37 stores BIOS settings in RTC memory; AppleRTC's checksum write must be skipped (with RTCMemoryFixup, working EFI)",
+   "kernel-quirk:LapicKernelPanic": "avoids the LAPIC panic on this laptop firmware (working EFI)",
+   "uefi-quirk:IgnoreInvalidFlexRatio": "HP T37 firmware reports a locked flex ratio; ignore it (working EFI)",
+   "uefi-quirk:ReleaseUsbOwnership": "takes USB from the firmware so it does not keep the xHCI after handoff (working EFI)",
+   "uefi-quirk:UnblockFsConnect": "allows the firmware's file-system connection on this laptop to be released (working EFI)",
+   "nvram-add:4D1EDE05-38C7-4A6A-9CC6-4BCCA8B38C14:UIScale": "boot picker UI scale 2 (HiDPI), as the working EFI sets it",
+   "nvram-add:4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102:rtc-blacklist": "empty rtc-blacklist, as the working EFI sets it (AppleRTC writes are restricted by RTCMemoryFixup instead)",
+   "nvram-add:7C436110-AB2A-4BBB-A880-FE41995C9F82:SystemAudioVolume": "SystemAudioVolume 0x46 ('F'), as the working EFI sets it",
+   "nvram-add:7C436110-AB2A-4BBB-A880-FE41995C9F82:bluetoothExternalDongleFailed": "Intel Bluetooth reset (as BrcmPatchRAM README requires on macOS 12+): 00. In Delete too, because bluetoothd leaves 01 behind after one failed controller start, which keeps Bluetooth off on later boots",
+   "nvram-add:7C436110-AB2A-4BBB-A880-FE41995C9F82:bluetoothInternalControllerInfo": "Intel Bluetooth controller info reset to 14 zero bytes every boot, as the working EFI sets it; also in Delete so OpenCore rewrites it",
+   "nvram-add:7C436110-AB2A-4BBB-A880-FE41995C9F82:prev-lang:kbd": "Setup Assistant Language pane: en-US:0 (language en-US, keyboard layout 0 = U.S.), as confirmed on the macpro71 image; reset every boot so the installer own value does not stick",
+   "nvram-delete:7C436110-AB2A-4BBB-A880-FE41995C9F82:bluetoothExternalDongleFailed": "OpenCore replaces the stored value with 00 at every boot; a 01 left by bluetoothd would stick otherwise",
+   "nvram-delete:7C436110-AB2A-4BBB-A880-FE41995C9F82:bluetoothInternalControllerInfo": "OpenCore replaces the stored value with 14 zero bytes at every boot",
+   "nvram-delete:7C436110-AB2A-4BBB-A880-FE41995C9F82:prev-lang:kbd": "OpenCore replaces any stored value with en-US:0 at every boot",
+   "security:AllowNvramReset=False": "no Reset NVRAM action in the picker: the working EFI leaves AllowNvramReset off",
+   "security:AllowToggleSip=False": "no SIP toggle entry in the picker: this image keeps SIP 0x803"
+  }
+ }
+}

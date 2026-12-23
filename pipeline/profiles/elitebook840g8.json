@@ -1,0 +1,9 @@
+{
+ "comment": "elitebook840g8: the MacBookPro16,2 image for an HP EliteBook 840 G8 (Tiger Lake, Iris Xe, AX201, ALC285) = the OS layer of generic (pack base) plus the elitebook840g8 pack's OpenCore (opencore-elitebook840g8). A development profile: not in releases until the image has booted on the laptop.",
+ "target": "elitebook840g8",
+ "packs": [
+  "elitebook840g8"
+ ],
+ "recipes": [],
+ "release": false
+}

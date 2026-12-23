@@ -39,6 +39,7 @@ golden-gate-ntfs-noauto            # NTFS not auto-mounted: FSKit-only NTFS moun
 opencore-mbp92                     # MacBookPro9,2 early Tahoe display/Ethernet kexts in OpenCore's Kernel.Add (none on recorded builds); split out of macos27tool-opencore, right before it (the model's config first; with no kext to add the config is the same)
 opencore-generic                   # generic model (VMs, non-Apple PCs): SMBIOS iMac20,1, VirtualSMC, the QEMU reference's firmware quirks; right before macos27tool-opencore
 opencore-macpro71                  # macpro71 model (an Intel PC started as a MacPro7,1): SMBIOS MacPro7,1, VirtualSMC, the QEMU reference's firmware quirks; right before macos27tool-opencore
+opencore-elitebook840g8            # elitebook840g8 model (HP EliteBook 840 G8 started as a MacBookPro16,2): SMBIOS MacBookPro16,2, its SSDTs, quirks and Tiger Lake laptop kexts; right before macos27tool-opencore
 macos27tool-opencore                       # OpenCore: kernel repairs bound to this image's BootKC, IntelCommpage, M27Exec, boot-args
 golden-gate-live-text-service      # Live Text 3/3: drop RestrictEvents' revblock=media so mediaanalysisd (Photos' Live Text service) starts; after macos27tool-opencore; needs the runtime
 golden-gate-user-seed              # seed.zsh daemon: copies PerUserSeed (is/, metal/, fonts/) into each new account before its apps start. Before the three seeds below, which fill PerUserSeed

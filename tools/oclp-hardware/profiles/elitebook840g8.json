@@ -1,0 +1,9 @@
+{
+ "schema": 1,
+ "name": "elitebook840g8-no-oclp-patchsets",
+ "model": "MacBookPro16,2",
+ "comment": "The elitebook840g8 target (pipeline/targets/elitebook840g8.json): MacBookPro16,2 natively supported by Tahoe, with an Iris Xe GPU driven by WhateverXe, so no OCLP root patch sets. An explicit empty patchset_order, not a missing profile: patches.py refuses a target without its profile.",
+ "patchset_order": [],
+ "patches": {},
+ "entries": []
+}

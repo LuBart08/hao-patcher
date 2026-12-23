@@ -1,0 +1,14 @@
+{
+ "format": 1,
+ "description": "HP EliteBook 840 G8 (Tiger Lake, Iris Xe 8086:9a49, AX201 CNVi Wi-Fi/Bluetooth, Realtek ALC285, Synaptics I2C touchpad, HP T37 firmware) started as a MacBookPro16,2: OpenCore with SMBIOS MacBookPro16,2, VirtualSMC, its 18 SSDTs and 10 DSDT patches, its quirks and Tiger Lake laptop kexts (WhateverXe graphics, AirportItlwm-Tahoe Wi-Fi, IntelBTUnified Bluetooth, AppleALC audio, TGLDmic microphone, VoodooI2C touchpad, SMCBatteryManager battery, S0ixStandby). Tahoe supports MacBookPro16,2 natively, so OCLP adds no root patch sets. Not for Mac hardware (VirtualSMC conflicts with a real SMC). Never detected: select it by name. A development pack: no release profile until the image has booted on the laptop.",
+ "detect": {
+  "any_intel": true
+ },
+ "opt_in": true,
+ "oclp_patchsets": [],
+ "phase": "installer",
+ "proven_on": [],
+ "layer": "platform",
+ "kind": "model",
+ "platform": "elitebook840g8-intel-pc"
+}

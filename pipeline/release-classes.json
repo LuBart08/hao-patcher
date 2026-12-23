@@ -667,7 +667,7 @@
    "class": "download",
    "name": "AppleALC-1.9.8-RELEASE.zip",
    "url": "https://github.com/acidanthera/AppleALC/releases/download/1.9.8/AppleALC-1.9.8-RELEASE.zip",
-   "reason": "Acidanthera AppleALC 1.9.8 RELEASE: the Realtek ALC892 audio of the macpro71 PC (third-party; size checked), for opencore-macpro71"
+   "reason": "Acidanthera AppleALC 1.9.8 RELEASE: the Realtek ALC892 audio of the macpro71 PC (opencore-macpro71) and the Realtek ALC285 audio of the HP EliteBook 840 G8 (opencore-elitebook840g8) (third-party; size checked)"
   },
   "rtl8111_release": {
    "class": "download",
